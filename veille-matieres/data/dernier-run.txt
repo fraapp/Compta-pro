@@ -1,0 +1,46 @@
+{
+ "wb": "Mis à jour le November 03, 2026",
+ "ecb": "Taux de référence mensuels",
+ "es": "Indices mensuels UE-27",
+ "cx": "Valeurs unitaires d'importation mensuelles"
+}
+bilan {'nouveaux': 45, 'revises': 0}
+wb_aluminium    70 pts  dernier=2026-10 3061.0
+wb_zinc         70 pts  dernier=2026-10 3818.0
+wb_etain        70 pts  dernier=2026-10 51696.0
+wb_brent        70 pts  dernier=2026-10 125.0
+wb_gaz          70 pts  dernier=2026-10 28.5
+wb_charbon      70 pts  dernier=2026-10 152.3
+wb_mais         70 pts  dernier=2026-10 226.5
+wb_sucre        70 pts  dernier=2026-10 0.43
+wb_minerai      70 pts  dernier=2026-10 90.8
+ecb_usd         71 pts  dernier=2026-11 1.1063523809523812
+ecb_gbp         71 pts  dernier=2026-11 0.8353171428571431
+es_papier       69 pts  dernier=2026-09 123.8
+es_ondule       69 pts  dernier=2026-09 121.0
+es_verre        69 pts  dernier=2026-09 126.2
+es_plastiques   69 pts  dernier=2026-09 113.3
+es_acier        69 pts  dernier=2026-09 105.3
+es_energie      69 pts  dernier=2026-09 174.5
+cx_kraft        69 pts  dernier=2026-09 646.03
+cx_testliner    69 pts  dernier=2026-09 524.39
+cx_occ          69 pts  dernier=2026-09 151.63
+cx_nbsk         69 pts  dernier=2026-09 843.09
+cx_bek          69 pts  dernier=2026-09 545.97
+cx_fibre        69 pts  dernier=2026-09 502.84
+cx_bois         69 pts  dernier=2026-09 541.68
+cx_calcin       69 pts  dernier=2026-09 84.57
+cx_pet          69 pts  dernier=2026-09 1138.44
+cx_pp           69 pts  dernier=2026-09 1359.38
+cx_ps           69 pts  dernier=2026-09 1432.15
+cx_pebd         69 pts  dernier=2026-09 1370.09
+cx_pehd         69 pts  dernier=2026-09 1161.16
+cx_pla          69 pts  dernier=2026-09 1929.18
+cx_amidon       69 pts  dernier=2026-09 577.81
+cx_bagasse      69 pts  dernier=2026-09 371.31
+cx_bambou       69 pts  dernier=2026-09 857.12
+cx_osier        69 pts  dernier=2026-09 737.32
+cx_alu          69 pts  dernier=2026-09 3247.07
+cx_zinc         69 pts  dernier=2026-09 3677.84
+cx_hrc          69 pts  dernier=2026-09 666.24
+cx_ferblanc     69 pts  dernier=2026-09 1016.3
