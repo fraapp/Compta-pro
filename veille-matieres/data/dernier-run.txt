@@ -1,10 +1,10 @@
 {
- "wb": "Mis à jour le November 03, 2026",
+ "wb": "Fichier publié le 3 novembre 2026",
  "ecb": "Taux de référence mensuels",
  "es": "Indices mensuels UE-27",
  "cx": "Valeurs unitaires d'importation mensuelles"
 }
-bilan {'nouveaux': 45, 'revises': 0}
+bilan {'nouveaux': 0, 'revises': 0}
 wb_aluminium    70 pts  dernier=2026-10 3061.0
 wb_zinc         70 pts  dernier=2026-10 3818.0
 wb_etain        70 pts  dernier=2026-10 51696.0
