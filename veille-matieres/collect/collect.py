@@ -172,7 +172,14 @@ def collect_wb(out):
             if isinstance(v, (int, float)) and v > 0:
                 obs.append({"p": p, "v": float(v)})
         out[sid] = obs
-    status["wb"] = {"ok": True, "detail": updated.replace("Updated on", "Mis à jour le").strip(), "url": links[-1]}
+    detail = updated
+    m = re.search(r"Updated on (\w+) (\d+), (\d{4})", updated)
+    if m:
+        mois = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+        fr = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+        if m.group(1) in mois:
+            detail = f"Fichier publié le {int(m.group(2))} {fr[mois.index(m.group(1))]} {m.group(3)}"
+    status["wb"] = {"ok": True, "detail": detail, "url": links[-1]}
 
 
 def collect_ecb(out):
