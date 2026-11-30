@@ -1,6 +1,0 @@
-OK 23154459 https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/dataflow/ESTAT/DS-045409/latest?references=descendants&detail=referencepartial
-OK 2475 https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&freq=M&reporter=EU27_2020&partner=EXT_EU27_2020&product=39012090&flow=1&time=2025-06
-OK 4614 https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&freq=M&reporter=EU27_2020&partner=EXT_EU27_2020&product=39012090&flow=1&sinceTimePeriod=2024-01
-HTTP 400 https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&freq=M&reporter=EU&partner=EXT_EU27_2020&product=39012090&flow=1&time=2025M06 :: b'{ "error": [{"status": 400,"id": 400,"label": "Invalid value for \'time\' parameter."}]}'
-OK 29324 https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&freq=M&reporter=EU27_2020&partner=EXT_EU27_2020&product=39012090&flow=1
-OK 3549 https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&freq=M&reporter=EU27_2020&partner=EXT_EU27_2020&product=440712&flow=1&sinceTimePeriod=2025-01
