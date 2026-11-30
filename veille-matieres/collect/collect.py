@@ -7,7 +7,7 @@ des révisions dans veille-matieres/data/journal.json.
 """
 import json, os, re, sys, time, datetime, urllib.request, urllib.error, io
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_DIR = os.path.join(ROOT, "veille-matieres", "data")
 os.makedirs(DATA_DIR, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (veille-matieres COLISEUS; usage interne)"}
@@ -61,7 +61,7 @@ SERIES = {
     "cx_bagasse": dict(src="cx", code="23032090", label="Résidus de sucrerie (dont bagasse), hors pulpe de betterave", grade="Proxy de famille – bagasse non isolée"),
     "cx_bambou": dict(src="cx", code="14011000", label="Bambous (matière à tresser)", grade="Bambou brut de vannerie"),
     "cx_osier": dict(src="cx", code="14019000", label="Autres matières à tresser (dont osier)", grade="Famille douanière – osier non isolé"),
-    "cx_alu": dict(src="cx", code="76011000", label="Aluminium brut non allié", grade="Aluminium brut non allié"),
+    "cx_alu": dict(src="cx", code="760110", label="Aluminium brut non allié (SH 7601 10)", grade="Aluminium brut non allié"),
     "cx_zinc": dict(src="cx", code="79011100", label="Zinc brut ≥ 99,99 %", grade="Zinc brut ≥ 99,99 %"),
     "cx_hrc": dict(src="cx", code="72083900", label="Laminés à chaud en bobines (HRC) < 3 mm", grade="HRC < 3 mm, non plaqué"),
     "cx_ferblanc": dict(src="cx", code="72101220", label="Fer-blanc, largeur ≥ 600 mm, épaisseur < 0,5 mm", grade="Fer-blanc < 0,5 mm"),
