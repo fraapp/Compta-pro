@@ -1,0 +1,31 @@
+name: Actualiser les cours
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1,4"
+  push:
+    branches: [veille-matieres]
+    paths: [collect/**, .github/workflows/collecte.yml]
+permissions:
+  contents: write
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+      - run: mkdir -p veille-matieres/data && python collect/collect.py | tee veille-matieres/data/dernier-run.txt
+      - run: |
+          git config user.name "veille-bot"
+          git config user.email "veille-bot@users.noreply.github.com"
+          git add veille-matieres/data
+          git commit -m "Actualisation des cours $(date -u +%F)" || exit 0
+          git pull --rebase
+          git push
