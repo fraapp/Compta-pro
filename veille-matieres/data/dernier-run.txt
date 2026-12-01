@@ -2,18 +2,23 @@
  "wb": "Fichier publié le 3 novembre 2026",
  "ecb": "Taux de référence mensuels",
  "es": "Indices mensuels UE-27",
- "cx": "Valeurs unitaires d'importation mensuelles"
+ "cx": "Valeurs unitaires d'importation mensuelles",
+ "wm": "Dernière cotation lue : 2026-11-30",
+ "fred": "Dernière cotation lue : 2026-11-24",
+ "yf": "Dernière cotation lue : 2026-12-01",
+ "ecbd": "Dernière cotation lue : 2026-11-30",
+ "lr": "Dernière cotation lue : 2026-11"
 }
-bilan {'nouveaux': 0, 'revises': 0}
-wb_aluminium    70 pts  dernier=2026-10 3061.0
-wb_zinc         70 pts  dernier=2026-10 3818.0
-wb_etain        70 pts  dernier=2026-10 51696.0
-wb_brent        70 pts  dernier=2026-10 125.0
-wb_gaz          70 pts  dernier=2026-10 28.5
+bilan {'nouveaux': 0, 'revises': 0, 'provisoires': 10}
+wb_aluminium    71 pts  dernier=2026-11 3106.67 (provisoire)
+wb_zinc         71 pts  dernier=2026-11 3746.71 (provisoire)
+wb_etain        71 pts  dernier=2026-11 44199.0 (provisoire)
+wb_brent        71 pts  dernier=2026-11 95.86 (provisoire)
+wb_gaz          71 pts  dernier=2026-11 28.73 (provisoire)
 wb_charbon      70 pts  dernier=2026-10 152.3
-wb_mais         70 pts  dernier=2026-10 226.5
-wb_sucre        70 pts  dernier=2026-10 0.43
-wb_minerai      70 pts  dernier=2026-10 90.8
+wb_mais         71 pts  dernier=2026-11 210.79 (provisoire)
+wb_sucre        71 pts  dernier=2026-11 0.386675 (provisoire)
+wb_minerai      71 pts  dernier=2026-11 91.25 (provisoire)
 ecb_usd         71 pts  dernier=2026-11 1.1063523809523812
 ecb_gbp         71 pts  dernier=2026-11 0.8353171428571431
 es_papier       69 pts  dernier=2026-09 123.8
@@ -24,7 +29,7 @@ es_acier        69 pts  dernier=2026-09 105.3
 es_energie      69 pts  dernier=2026-09 174.5
 cx_kraft        69 pts  dernier=2026-09 646.03
 cx_testliner    69 pts  dernier=2026-09 524.39
-cx_occ          69 pts  dernier=2026-09 151.63
+cx_occ          71 pts  dernier=2026-11 166.36 (provisoire)
 cx_nbsk         69 pts  dernier=2026-09 843.09
 cx_bek          69 pts  dernier=2026-09 545.97
 cx_fibre        69 pts  dernier=2026-09 502.84
