@@ -562,8 +562,10 @@ function estPanel(m) {
   const M = S.data.marches || {};
   const nomInd = (k) => M[k] ? `${M[k].nom} (${M[k].marche})` : k;
   const c = e.controle;
+  const indRows = (ids) => ids.filter(k => M[k]).map(k => { const x = M[k]; return `<tr><td>${esc(x.nom)}<div class="c-date">${esc(x.marche)} · ${x.mensuel ? pLab(x.dernier.d.slice(0, 7)) : dLab(x.dernier.d)}</div></td><td>${fmtV(x.dernier.v)} ${esc(x.unite)}</td><td class="${cls(x.var_1m, FACTOR_BAND)}">${fmtPct(x.var_1m)}</td></tr>`; }).join("");
   if (e.etat !== "ok") return `<div class="panel"><h3><span class="tag tag-est">ESTIMÉ DU JOUR</span> Non disponible</h3><p class="hint">${esc(e.raison || "Indicateurs indisponibles.")}</p>
-    ${e.indicateurs && e.indicateurs.length ? `<p class="hint">Indicateurs étudiés : ${e.indicateurs.map(k => esc(nomInd(k))).join(" ; ")}.</p>` : ""}</div>`;
+    ${e.indicateurs && e.indicateurs.some(k => M[k]) ? `<p class="hint" style="margin-top:6px"><span class="tag tag-ind">INDICATEURS DU JOUR</span> À suivre quand même, en euros (signal d'évolution, pas un prix d'achat) :</p>
+    <table><thead><tr><th>Indicateur</th><th>Dernier cours</th><th>1 mois</th></tr></thead><tbody>${indRows(e.indicateurs)}</tbody></table>` : ""}</div>`;
   const direct = e.fiabilite === "directe";
   return `<div class="panel" style="border-color:#c9b2ff">
     <h3><span class="tag tag-est">${direct ? "COTATION DU JOUR" : "ESTIMÉ DU JOUR"}</span> ${fmtV(e.valeur)} ${esc(e.unite)}${e.bande_pct ? ` ± ${NF(1).format(e.bande_pct)} %` : ""}</h3>
@@ -572,10 +574,10 @@ function estPanel(m) {
     <div class="legend"><span><i style="background:#7a3fd1"></i>${direct ? "Cotation quotidienne en euros" : "Estimation recalculée chaque jour (60 derniers jours)"}</span></div>
     ${direct ? `<p class="hint" style="margin-top:8px">${esc(e.explication)}</p>` : `
     <details><summary>Comment ce chiffre est calculé</summary>
-      <p class="hint" style="margin-top:8px">On part de la dernière valeur officielle et on y applique l'évolution, depuis ce mois-là, des indicateurs de marché ci-dessous (en euros), avec les sensibilités mesurées sur 2021-2026. Pour le mois en cours, on prend la moyenne des 20 dernières séances.</p>
-      <table><thead><tr><th>Indicateur</th><th>Effet d'une hausse de 10 % (même mois / mois suivant)</th></tr></thead><tbody>
-      ${(e.sensibilites || []).map(x => `<tr><td>${esc(nomInd(x.indicateur))}</td><td>${fmtPct(10 * x.mois_meme)} / ${fmtPct(10 * x.mois_suivant)}</td></tr>`).join("")}</tbody></table>
-      <p class="hint" style="margin-top:8px">Contrôle : rejouée sur ${c.mois_testes} mois passés, à ${c.horizon_mois} mois d'horizon comme aujourd'hui, l'estimation s'est trompée de ${NF(1).format(c.erreur_moy_pct)} % en moyenne, contre ${NF(1).format(c.erreur_prix_inchange_pct)} % en supposant le prix inchangé. La marge affichée (± ${NF(1).format(e.bande_pct)} %) couvre 8 cas sur 10.</p>
+      <p class="hint" style="margin-top:8px">On part de la dernière valeur officielle (${pLab(e.base.p, true)}) et on y applique l'évolution des indicateurs ci-dessous en euros, ${e.decalage_mois ? `avec ${e.decalage_mois} mois de décalage (délai habituel de répercussion sur le prix de la matière)` : "sur la moyenne de leurs 20 dernières séances"}.${e.decalage_mois ? " Un mouvement récent des indicateurs ne se répercutera donc sur cette estimation qu'après ce décalage." : ""} Les sensibilités sont mesurées sur 2021-2026 ; les indicateurs et le décalage sont ceux qui ont le mieux fonctionné par le passé.</p>
+      <table><thead><tr><th>Indicateur</th><th>Dernier cours</th><th>1 mois</th></tr></thead><tbody>${indRows(e.indicateurs)}</tbody></table>
+      <p class="hint" style="margin-top:8px">${(e.sensibilites || []).map(x => `Une hausse de 10 % de « ${esc(M[x.indicateur] ? M[x.indicateur].nom : x.indicateur)} » se traduit en moyenne par ${fmtPct(x.effet_10pct)} sur ${esc(m.nom)}.`).join(" ")}</p>
+      <p class="hint">Contrôle : rejouée sur les ${c.mois_testes} derniers mois, à ${c.horizon_mois} mois d'horizon comme aujourd'hui et sans voir les données postérieures, l'estimation s'est trompée de ${NF(1).format(c.erreur_moy_pct)} % en moyenne, contre ${NF(1).format(c.erreur_prix_inchange_pct)} % en supposant le prix inchangé. La marge affichée (± ${NF(1).format(e.bande_pct)} %) couvre 8 cas sur 10.</p>
     </details>`}
     <p class="hint" style="margin-top:8px">${direct ? "" : "Estimation calculée, pas un prix publié ni un prix d'achat : à confronter aux offres des fournisseurs. "}Montant en euros${String(e.unite).startsWith("indice") ? " non applicable : la série de référence est un indice sans unité monétaire" : ""}.</p>
   </div>`;
