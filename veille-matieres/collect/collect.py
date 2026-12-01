@@ -126,7 +126,17 @@ log = []
 status = {}
 
 
+_CACHE = {}
+
+
 def get(url, timeout=120, tries=3):
+    """Téléchargement avec reprise ; mis en cache le temps d'une collecte (une URL = un appel)."""
+    if url not in _CACHE:
+        _CACHE[url] = _get(url, timeout, tries)
+    return _CACHE[url]
+
+
+def _get(url, timeout=120, tries=3):
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
@@ -302,6 +312,7 @@ def _consecutive(ps):
 # Les points provisoires sont remplacés par la valeur officielle dès sa publication.
 MOIS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 MIN_JOURS_MOIS_EN_COURS = 3
+HIST_DEBUT = "2020-12-01"  # historique quotidien demandé (sert aussi au calibrage des estimations)
 
 FRESH = {
     # série officielle : (source, paramètre, méthode)
@@ -344,7 +355,7 @@ def daily_wm(field):
 
 
 def daily_fred(sid):
-    since = (datetime.date.today() - datetime.timedelta(days=400)).isoformat()
+    since = HIST_DEBUT
     txt = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={since}").decode("utf8")
     out = {}
     for ln in txt.strip().splitlines()[1:]:
@@ -357,7 +368,7 @@ def daily_fred(sid):
 
 
 def daily_yf(ticker):
-    d = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=1y&interval=1d"))
+    d = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=6y&interval=1d"))
     r = d["chart"]["result"][0]
     closes = r["indicators"]["quote"][0]["close"]
     out = {}
@@ -368,7 +379,7 @@ def daily_yf(ticker):
 
 
 def daily_ecb(cur):
-    since = (datetime.date.today() - datetime.timedelta(days=400)).isoformat()
+    since = HIST_DEBUT
     txt = get(f"https://data-api.ecb.europa.eu/service/data/EXR/D.{cur}.EUR.SP00.A?format=csvdata&startPeriod={since}").decode("utf8")
     lines = txt.strip().splitlines()
     hdr = lines[0].split(",")
@@ -387,13 +398,18 @@ def monthly_lr(label):
     """letsrecycle : {AAAA-MM: milieu de fourchette £/t} pour l'année en cours et la précédente."""
     out = {}
     y0 = datetime.date.today().year
-    for y in (y0 - 1, y0):
+    for y in range(y0 - 5, y0 + 1):
         try:
             html = get(f"https://www.letsrecycle.com/prices/waste-paper/uk-domestic-mill-prices/{y}-domestic-mill-prices/").decode("utf8", "ignore")
         except Exception:
             continue
         txt = _strip(html)
-        mt = re.search(re.escape(label) + r"\*?\s+(?=\d+\s*-\s*\d+)", txt)
+        # avant 2026, le carton OCC figurait sous « Old KLS (cardboard) »
+        mt = None
+        for lab in (label, "Old KLS (cardboard)"):
+            mt = re.search(re.escape(lab) + r"\*?\s+(?=\d+\s*-\s*\d+)", txt)
+            if mt:
+                break
         if not mt:
             continue
         seg = txt[mt.end(): mt.end() + 600]
@@ -548,6 +564,30 @@ def main():
         "bilan": stats,
         "seuil_tonnes": SEUIL_TONNES,
     }
+    # ---- levier 1 : cotations quotidiennes en euros ; levier 2 : cours estimé du jour
+    try:
+        import marches, estimation
+        marches.init(get)
+        marches.HIST_DEBUT = HIST_DEBUT
+        lecteurs = {"wm": daily_wm, "fred": daily_fred, "yf": daily_yf, "ecbd": daily_ecb, "lr": monthly_lr}
+        ind = marches.construire(lecteurs, series, fresh_status)
+        fx_usd_m = {o["p"]: o["v"] for o in series["ecb_usd"]["obs"]}
+        noms = {m["id"]: m["nom"] for m in MATERIALS}
+        liens = {}
+        for mid, (_, ids) in estimation.MODELES.items():
+            for k in ids:
+                liens.setdefault(k, []).append(noms.get(mid, mid))
+        result["marches"] = marches.pour_json(ind, liens)
+        result["estimations"] = estimation.estimer(series, MATERIALS, ind, fx_usd_m)
+        for k, v in marches.SOURCES_MARCHES.items():
+            result["sources_recentes"][k] = dict(v, **fresh_status.get(k, {"ok": False, "detail": "non exécutée"}))
+        for k in ("wm", "fred", "yf", "ecbd", "lr"):
+            result["sources_recentes"][k].update(fresh_status.get(k, {}))
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        result["marches"], result["estimations"] = {}, {}
+        print("Cotations quotidiennes / estimations indisponibles :", e)
     if not any(st.get("ok") for st in status.values()) and old:
         print("Toutes les sources ont échoué : données précédentes conservées.")
         sys.exit(1)
@@ -558,6 +598,15 @@ def main():
     for sid, s in series.items():
         o = s["obs"]
         print(f"{sid:14} {len(o):3} pts  dernier={o[-1]['p'] + ' ' + str(o[-1]['v']) + (' (provisoire)' if o[-1].get('prov') else '') if o else '—'}")
+    print("\nCOTATIONS DU JOUR (en euros)")
+    for k, m in result.get("marches", {}).items():
+        print(f"{k:12} {m['dernier']['d']}  {m['dernier']['v']:>12,.2f} {m['unite']}")
+    print("\nCOURS ESTIMÉS DU JOUR")
+    for k, e in result.get("estimations", {}).items():
+        c = e.get("controle", {})
+        print(f"{k:15} {e['etat']:14} {str(e.get('valeur', '')):>10} {e.get('unite', '')} ±{e.get('bande_pct', '')}% "
+              f"fiab={e.get('fiabilite', '-')} err={c.get('erreur_moy_pct', '-')}% vs inchangé {c.get('erreur_prix_inchange_pct', '-')}% "
+              f"{e.get('raison', '')[:90]}")
 
 
 if __name__ == "__main__":

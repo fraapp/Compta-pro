@@ -114,6 +114,17 @@ select{border:1px solid var(--line);background:var(--surface);border-radius:10px
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);border-radius:8px;padding:6px 9px;font-size:12.5px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-10px;display:none;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin-top:6px}
 .legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.5px;border-radius:6px;padding:2px 6px;vertical-align:middle;white-space:nowrap}
+.tag-off{background:var(--flat-bg);color:var(--flat)}
+.tag-prov{border:1.5px dashed var(--serie);color:var(--serie);padding:1px 5px}
+.tag-est{background:#efe7fd;color:#6a2fc4}
+.tag-ind{background:#e2f4f5;color:#0b6c74}
+@media (prefers-color-scheme:dark){.tag-est{background:#2f2350;color:#c9b2ff}.tag-ind{background:#123a3e;color:#8fe0e6}}
+.est{margin-top:8px;padding:8px 10px;border-radius:10px;background:#f6f1fe;font-size:13.5px;line-height:1.5}
+.est.est-na{background:var(--surface-2);color:var(--ink-2)}
+@media (prefers-color-scheme:dark){.est{background:#221a38}}
+.est b{font-size:15px}
+.eur{font-size:12.5px;color:var(--ink-2)}
 .legend i.dotp{background:repeating-linear-gradient(90deg,var(--serie) 0 3px,transparent 3px 6px)!important}
 .legend i.dash{background:repeating-linear-gradient(90deg,var(--serie-2) 0 5px,transparent 5px 8px)!important}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -160,13 +171,14 @@ footer{font-size:12px;color:var(--ink-3);text-align:center;padding:20px 0 calc(3
     </div>
     <nav class="tabs" role="tablist">
       <button class="tab" role="tab" data-tab="matieres" aria-selected="true">Matières</button>
+      <button class="tab" role="tab" data-tab="marches" aria-selected="false">Marchés du jour</button>
       <button class="tab" role="tab" data-tab="facteurs" aria-selected="false">Facteurs d'influence</button>
       <button class="tab" role="tab" data-tab="sources" aria-selected="false">Sources</button>
     </nav>
   </div>
 </header>
 <main class="wrap" id="app" aria-live="polite"></main>
-<footer>COLISEUS · Usage interne · Données publiques : Banque mondiale, Eurostat (Comext, prix à la production), BCE. Aucune prévision chiffrée : la perspective est une lecture qualitative des facteurs.</footer>
+<footer>COLISEUS · Usage interne · Données publiques : Banque mondiale, Eurostat (Comext, prix à la production), BCE, cotations de marché (LME, bourses chinoises, ICE, CBOT, EPEX Spot). Tous les montants estimés sont en euros. Aucune prévision chiffrée : la perspective est une lecture qualitative des facteurs.</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -186,6 +198,40 @@ const dirOf = (x, band) => x == null ? null : x > band ? 1 : x < -band ? -1 : 0;
 const cls = (x, band = 0.05) => { const d = dirOf(x, band); return d == null ? "na-t" : d > 0 ? "up-t" : d < 0 ? "down-t" : "flat-t"; };
 const arrow = (x, band = 0.05) => { const d = dirOf(x, band); return d == null ? "" : d > 0 ? "▲ " : d < 0 ? "▼ " : "◆ "; };
 const provLab = (o) => !o || !o.prov ? "" : o.jusqu ? ` · provisoire au ${new Date(o.jusqu + "T12:00:00Z").toLocaleDateString("fr-BE", {day: "numeric", month: "long"})}` : " · provisoire";
+const dLab = (d, long) => new Date(d + "T12:00:00Z").toLocaleDateString("fr-BE", long ? {day: "numeric", month: "long", year: "numeric"} : {day: "numeric", month: "short"});
+const FIAB = {bonne: "bonne", moyenne: "moyenne", directe: "cotation directe"};
+const statusTag = (o) => !o ? "" : o.prov ? `<span class="tag tag-prov" title="Mois pas encore publié par la source officielle : estimé à partir d'une cotation récente">PROVISOIRE</span>` : `<span class="tag tag-off" title="Valeur publiée par la source officielle">OFFICIEL</span>`;
+function eurLine(s, o) {
+  if (!o || !s.unit.startsWith("USD")) return "";
+  const fx = (S.data.series.ecb_usd.obs || []).find(x => x.p === o.p) || (S.data.series.ecb_usd.obs || []).slice(-1)[0];
+  return fx ? `<div class="eur">≈ ${fmtV(o.v / fx.v)} €${esc(s.unit.slice(3))} (taux BCE ${pLab(fx.p)})</div>` : "";
+}
+function estBlock(mid, long) {
+  const e = (S.data.estimations || {})[mid];
+  if (!e) return "";
+  if (e.etat !== "ok") return `<div class="est est-na"><span class="tag tag-est">ESTIMÉ DU JOUR</span> non disponible <span class="c-date">· ${e.etat === "non_estimable" ? "fiabilité insuffisante" : "indicateurs manquants"}</span></div>`;
+  const direct = e.fiabilite === "directe";
+  return `<div class="est"><span class="tag tag-est">${direct ? "COTATION DU JOUR" : "ESTIMÉ DU JOUR"}</span> <b>${fmtV(e.valeur)} ${esc(e.unite)}</b>${e.bande_pct ? ` <span title="Marge d'erreur constatée sur les 24 derniers mois (8 cas sur 10)">± ${NF(1).format(e.bande_pct)} %</span>` : ""}
+    <div class="c-date">au ${dLab(e.date, long)} · ${direct ? "cours de marché converti en euros" : "fiabilité " + FIAB[e.fiabilite]}${e.var_base != null && e.base ? ` · ${fmtPct(e.var_base)} depuis ${pLab(e.base.p)}` : ""}</div></div>`;
+}
+function dailySvg(pts, H = 44, W = 120) {
+  if (!pts || pts.length < 2) return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><text x="${W / 2}" y="${H / 2 + 4}" text-anchor="middle" font-size="10" fill="var(--ink-3)">${pts && pts.length ? "1 point" : "—"}</text></svg>`;
+  const ys = pts.map(p => p[1]), lo = Math.min(...ys), hi = Math.max(...ys), sp = hi - lo || 1;
+  const X = (i) => 3 + i / (pts.length - 1) * (W - 6), Y = (v) => H - 4 - (v - lo) / sp * (H - 10);
+  const d = pts.map((p, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(pts.length - 1)}" cy="${Y(ys[ys.length - 1])}" r="3.5" fill="currentColor"/></svg>`;
+}
+function dailyChart(el, pts, unit) {
+  if (!pts || pts.length < 2) { el.innerHTML = `<div class="empty">Pas encore assez de jours pour tracer une courbe.</div>`; return; }
+  const W = Math.max(260, el.clientWidth || 600), H = 180, pad = {l: 52, r: 12, t: 10, b: 26};
+  const ys = pts.map(p => p[1]); let lo = Math.min(...ys), hi = Math.max(...ys); const m = (hi - lo) * 0.1 || hi * 0.02; lo -= m; hi += m;
+  const X = (i) => pad.l + i / (pts.length - 1) * (W - pad.l - pad.r), Y = (v) => pad.t + (1 - (v - lo) / (hi - lo)) * (H - pad.t - pad.b);
+  let g = ""; niceTicks(lo, hi, 3).filter(t => t >= lo && t <= hi).forEach(t => { g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${pad.l - 8}" y="${Y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink-3)">${fmtV(t)}</text>`; });
+  [0, Math.floor((pts.length - 1) / 2), pts.length - 1].forEach(i => { g += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--ink-3)">${dLab(pts[i][0])}</text>`; });
+  const d = pts.map((p, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img">${g}<path d="${d}" fill="none" stroke="#7a3fd1" stroke-width="2" stroke-dasharray="5 3"/><circle cx="${X(pts.length - 1)}" cy="${Y(ys[ys.length - 1])}" r="4.5" fill="#7a3fd1" stroke="var(--surface)" stroke-width="2"/></svg>`;
+  el.title = pts.map(p => `${dLab(p[0])} : ${fmtV(p[1])} ${unit}`).slice(-5).join("\n");
+}
 const KIND = {marche: "Cotation de marché", import: "Valeur d'importation", indice: "Indice"};
 const UNIT_SHORT = (s) => s.kind === "indice" ? "pts" : s.unit;
 
@@ -418,7 +464,8 @@ function card(m) {
   const price = a.last ? `${fmtV(a.last.v)}<small>${esc(UNIT_SHORT(s))}</small>` : `<span class="na-t">Pas de cours</span>`;
   return `<button class="card" type="button" data-id="${m.id}" aria-label="Ouvrir la fiche ${esc(m.nom)}">
     <div class="c-head"><div><div class="c-name">${esc(m.nom)}</div><div class="c-grade">${esc(s.grade)}</div></div><span class="kind">${KIND[s.kind]}</span></div>
-    <div class="c-mid"><div><div class="price">${price}</div><div class="c-date">${a.last ? pLab(a.last.p, true) + provLab(a.last) : "—"} · ${esc(s.geo)}</div></div>${sparkline(s.obs)}</div>
+    <div class="c-mid"><div><div class="price">${price}</div><div class="c-date">${statusTag(a.last)} ${a.last ? pLab(a.last.p, true) + provLab(a.last) : "—"} · ${esc(s.geo)}</div>${eurLine(s, a.last)}</div>${sparkline(s.obs)}</div>
+    ${estBlock(m.id)}
     <div class="vars">${varCell("1 mois", a.v1)}${varCell("3 mois", a.v3)}${varCell("6 mois", a.v6)}${varCell("12 mois", a.v12)}</div>
     <div class="badges"><span class="badge ${a.tend ? a.tend.cl : "b-warn"}" title="Tendance constatée">${a.tend ? icon(a.tend.code) + esc(a.tend.label) : "Série insuffisante"}</span><span class="badge ${p.cl}" title="Perspective d'après les facteurs">${pIcon(p.code)}${esc(p.label)}</span></div>
   </button>`;
@@ -470,7 +517,7 @@ function renderMatieres() {
     </select>
     <div class="chips" role="group" aria-label="Familles">${fams.map(f => `<button class="chip" type="button" data-fam="${esc(f)}" aria-pressed="${S.fam === f}">${esc(f)}</button>`).join("")}</div>
   </div>
-  <div class="notice"><b>Lecture :</b> pour l'acheteur, <span class="up-t">▲ rouge = renchérissement</span>, <span class="down-t">▼ vert = détente</span>. La première pastille donne la <b>tendance constatée</b> sur les derniers mois. La seconde donne la <b>perspective</b>, déduite des facteurs qui influencent le prix (pétrole, énergie, maïs, pâte…). Touchez une carte pour voir le graphique et les explications.</div>
+  <div class="notice"><b>Lecture :</b> pour l'acheteur, <span class="up-t">▲ rouge = renchérissement</span>, <span class="down-t">▼ vert = détente</span>. La première pastille donne la <b>tendance constatée</b> sur les derniers mois. La seconde donne la <b>perspective</b>, déduite des facteurs qui influencent le prix (pétrole, énergie, maïs, pâte…). Touchez une carte pour voir le graphique et les explications.<br><span class="tag tag-off">OFFICIEL</span> valeur publiée par la source officielle · <span class="tag tag-prov">PROVISOIRE</span> mois pas encore publié, complété par une cotation récente · <span class="tag tag-est">ESTIMÉ DU JOUR</span> calcul en euros à partir des marchés du jour, avec sa marge d'erreur (pas un prix d'achat).</div>
   ${body}`;
   const inp = app.querySelector(".search");
   inp.addEventListener("input", e => { S.q = e.target.value; const pos = e.target.selectionStart; renderMatieres(); const n = app.querySelector(".search"); n.focus(); n.setSelectionRange(pos, pos); });
@@ -509,6 +556,31 @@ function drawSeries(sid, months) {
   lineChart(el, lines, {months: S.range[sid] || months, unit: UNIT_SHORT(s), label: s.label, height: el.closest(".drv") ? 120 : 260});
 }
 
+function estPanel(m) {
+  const e = (S.data.estimations || {})[m.id];
+  if (!e) return "";
+  const M = S.data.marches || {};
+  const nomInd = (k) => M[k] ? `${M[k].nom} (${M[k].marche})` : k;
+  const c = e.controle;
+  if (e.etat !== "ok") return `<div class="panel"><h3><span class="tag tag-est">ESTIMÉ DU JOUR</span> Non disponible</h3><p class="hint">${esc(e.raison || "Indicateurs indisponibles.")}</p>
+    ${e.indicateurs && e.indicateurs.length ? `<p class="hint">Indicateurs étudiés : ${e.indicateurs.map(k => esc(nomInd(k))).join(" ; ")}.</p>` : ""}</div>`;
+  const direct = e.fiabilite === "directe";
+  return `<div class="panel" style="border-color:#c9b2ff">
+    <h3><span class="tag tag-est">${direct ? "COTATION DU JOUR" : "ESTIMÉ DU JOUR"}</span> ${fmtV(e.valeur)} ${esc(e.unite)}${e.bande_pct ? ` ± ${NF(1).format(e.bande_pct)} %` : ""}</h3>
+    <p class="hint">Au ${dLab(e.date, true)}${direct ? "" : ` · fiabilité <b>${FIAB[e.fiabilite]}</b>`}${e.base ? ` · dernière valeur officielle : ${fmtV(e.base.v)} ${esc(e.unite)} (${pLab(e.base.p, true)}${e.base.lisse ? ", moyenne lissée 3 mois" : ""}), soit ${fmtPct(e.var_base)}` : ""}.</p>
+    <div class="chart" id="ch-est"></div>
+    <div class="legend"><span><i style="background:#7a3fd1"></i>${direct ? "Cotation quotidienne en euros" : "Estimation recalculée chaque jour (60 derniers jours)"}</span></div>
+    ${direct ? `<p class="hint" style="margin-top:8px">${esc(e.explication)}</p>` : `
+    <details><summary>Comment ce chiffre est calculé</summary>
+      <p class="hint" style="margin-top:8px">On part de la dernière valeur officielle et on y applique l'évolution, depuis ce mois-là, des indicateurs de marché ci-dessous (en euros), avec les sensibilités mesurées sur 2021-2026. Pour le mois en cours, on prend la moyenne des 20 dernières séances.</p>
+      <table><thead><tr><th>Indicateur</th><th>Effet d'une hausse de 10 % (même mois / mois suivant)</th></tr></thead><tbody>
+      ${(e.sensibilites || []).map(x => `<tr><td>${esc(nomInd(x.indicateur))}</td><td>${fmtPct(10 * x.mois_meme)} / ${fmtPct(10 * x.mois_suivant)}</td></tr>`).join("")}</tbody></table>
+      <p class="hint" style="margin-top:8px">Contrôle : rejouée sur ${c.mois_testes} mois passés, à ${c.horizon_mois} mois d'horizon comme aujourd'hui, l'estimation s'est trompée de ${NF(1).format(c.erreur_moy_pct)} % en moyenne, contre ${NF(1).format(c.erreur_prix_inchange_pct)} % en supposant le prix inchangé. La marge affichée (± ${NF(1).format(e.bande_pct)} %) couvre 8 cas sur 10.</p>
+    </details>`}
+    <p class="hint" style="margin-top:8px">${direct ? "" : "Estimation calculée, pas un prix publié ni un prix d'achat : à confronter aux offres des fournisseurs. "}Montant en euros${String(e.unite).startsWith("indice") ? " non applicable : la série de référence est un indice sans unité monétaire" : ""}.</p>
+  </div>`;
+}
+
 function renderFiche(id) {
   const m = S.data.matieres.find(x => x.id === id); if (!m) { location.hash = ""; return; }
   const s = S.data.series[m.main], a = S.A[m.main], p = S.P[m.id];
@@ -519,8 +591,9 @@ function renderFiche(id) {
   <button class="btn btn-ghost back" type="button" id="back">← Toutes les matières</button>
   <div class="f-head">
     <div><div class="kind" style="display:inline-block;margin-bottom:6px">${esc(m.famille)} · ${KIND[s.kind]}</div><h2>${esc(m.nom)}</h2><div class="c-grade">${esc(s.label)}</div></div>
-    <div style="text-align:right"><div class="f-big">${a.last ? fmtV(a.last.v) + ` <small style="font-size:16px;color:var(--ink-2)">${esc(UNIT_SHORT(s))}</small>` : "Pas de cours"}</div><div class="c-date">${a.last ? pLab(a.last.p, true) + provLab(a.last) : ""}${esc(eurEquiv(s, a.last))}</div></div>
+    <div style="text-align:right"><div class="f-big">${a.last ? fmtV(a.last.v) + ` <small style="font-size:16px;color:var(--ink-2)">${esc(UNIT_SHORT(s))}</small>` : "Pas de cours"}</div><div class="c-date">${statusTag(a.last)} ${a.last ? pLab(a.last.p, true) + provLab(a.last) : ""}${esc(eurEquiv(s, a.last))}</div></div>
   </div>
+  ${estPanel(m)}
   <div class="cols">
     <div>${seriesPanel(m.main, "Évolution du cours", 24)}</div>
     <div>
@@ -570,6 +643,8 @@ function renderFiche(id) {
   document.getElementById("back").addEventListener("click", () => { history.length > 1 ? history.back() : (location.hash = ""); });
   const draw = () => {
     drawSeries(m.main, 24); m.comp.forEach(c => drawSeries(c, 24));
+    const ee = (S.data.estimations || {})[m.id], ec = document.getElementById("ch-est");
+    if (ec && ee) dailyChart(ec, ee.histo, ee.unite);
     p.items.forEach(it => { const ds = S.data.series[it.serie], el = document.getElementById(`ch-${it.serie}-d`); if (el) lineChart(el, [{obs: ds.obs, key: ds.kind === "import" && ds.obs.some(o => o.lisse) ? "lisse" : "v", color: "var(--serie)", name: ds.court}], {months: 12, unit: UNIT_SHORT(ds), label: ds.label, height: 120}); });
   };
   draw(); S.redraw = draw;
@@ -578,6 +653,24 @@ function renderFiche(id) {
     b.parentElement.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b)); drawSeries(sid, 24);
   }));
   window.scrollTo(0, 0);
+}
+
+function renderMarches() {
+  const M = S.data.marches || {};
+  const ids = Object.keys(M);
+  if (!ids.length) { app.innerHTML = `<div class="empty">Les cotations du jour n'ont pas encore été collectées.</div>`; return; }
+  const fams = [...new Set(ids.map(k => M[k].famille))];
+  app.innerHTML = `<div class="notice"><b>Marchés du jour.</b> Cotations quotidiennes de bourses et de marchés, <b>converties en euros</b> au taux BCE du jour. Les contrats chinois sont ramenés hors TVA (13 %). <span class="tag tag-ind">INDICATEUR DE MARCHÉ</span> = signal d'évolution, pas un prix d'achat européen.<br>
+  Dans l'application : <span class="tag tag-off">OFFICIEL</span> valeur publiée par la source officielle · <span class="tag tag-prov">PROVISOIRE</span> mois pas encore publié, complété par une cotation récente · <span class="tag tag-est">ESTIMÉ DU JOUR</span> calcul à partir des indicateurs ci-dessous, avec sa marge d'erreur.</div>
+  ${fams.map(f => `<div class="fam-title">${esc(f)}</div><div class="grid">${ids.filter(k => M[k].famille === f).map(k => { const x = M[k];
+    return `<div class="card" style="cursor:default"><div class="c-head"><div><div class="c-name">${esc(x.nom)}</div><div class="c-grade">${esc(x.marche)}</div></div><span class="tag tag-ind">INDICATEUR</span></div>
+    <div class="c-mid"><div><div class="price">${fmtV(x.dernier.v)}<small>${esc(x.unite)}</small></div>
+      <div class="c-date">${x.mensuel ? "mois de " + pLab(x.dernier.d.slice(0, 7), true) : "au " + dLab(x.dernier.d, true)}</div>
+      ${x.dernier.orig != null && x.unite !== x.unite_orig ? `<div class="eur">soit ${fmtV(x.dernier.orig)} ${esc(x.unite_orig)} à l'origine</div>` : ""}</div>
+      <span style="color:#0b6c74">${dailySvg(x.obs.slice(x.mensuel ? -12 : -60))}</span></div>
+    <div class="vars">${x.mensuel ? "" : varCell("veille", x.var_veille)}${varCell("1 mois", x.var_1m)}${varCell("12 mois", x.var_12m)}</div>
+    <div class="c-foot">${esc(x.conversion)}${x.lie_a.length ? ` · sert à estimer : ${esc(x.lie_a.join(", "))}` : ""}</div></div>`; }).join("")}</div>`).join("")}`;
+  S.redraw = null;
 }
 
 function renderFacteurs() {
@@ -628,6 +721,7 @@ function render() {
   S.redraw = null;
   if (h.startsWith("#/matiere/")) return renderFiche(decodeURIComponent(h.slice(10)));
   if (S.tab === "facteurs") return renderFacteurs();
+  if (S.tab === "marches") return renderMarches();
   if (S.tab === "sources") return renderSources();
   renderMatieres();
 }
