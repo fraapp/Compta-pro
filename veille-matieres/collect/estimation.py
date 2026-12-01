@@ -22,29 +22,29 @@ FENETRE_JOURS = 20
 TEST_MOIS = 24
 
 # matière → (méthode, indicateurs)
-MODELES = {
-    "papier": ("regression", ["cn_pate", "cn_offset", "ttf"]),
-    "kraft": ("regression", ["cn_pate", "occ_uk", "ttf"]),
-    "carton": ("regression", ["cn_pate", "occ_uk", "ttf"]),
-    "carton_recycle": ("regression", ["occ_uk", "ttf", "elec_be"]),
-    "cellulose": ("regression", ["cn_pate", "brent"]),
-    "fibre_bois": ("regression", ["cn_pate", "elec_be"]),
-    "bois": ("regression", ["cn_pate", "brent"]),
-    "bambou": ("regression", ["brent", "eurusd"]),
-    "osier": ("regression", ["brent", "eurusd"]),
-    "bagasse": ("regression", ["sucre", "brent"]),
-    "amidon": ("regression", ["cn_amidon", "mais"]),
-    "pet": ("regression", ["cn_pet", "brent"]),
-    "pp": ("regression", ["cn_pp", "brent"]),
-    "ps": ("regression", ["cn_styrene", "brent"]),
-    "pebd": ("regression", ["cn_pe", "brent"]),
-    "pehd": ("regression", ["cn_pe", "brent"]),
-    "pla": ("regression", ["mais", "sucre"]),
+MODELES = {  # indicateurs candidats ; le contrôle choisit lesquels garder (au plus 3)
+    "papier": ("regression", ["cn_pate", "cn_offset", "ttf", "elec_be", "eurusd"]),
+    "kraft": ("regression", ["cn_pate", "occ_uk", "ttf", "elec_be", "eurusd"]),
+    "carton": ("regression", ["cn_pate", "occ_uk", "ttf", "elec_be"]),
+    "carton_recycle": ("regression", ["occ_uk", "ttf", "elec_be", "cn_pate"]),
+    "cellulose": ("regression", ["cn_pate", "brent", "eurusd", "ttf"]),
+    "fibre_bois": ("regression", ["cn_pate", "elec_be", "ttf"]),
+    "bois": ("regression", ["cn_pate", "brent", "eurusd"]),
+    "bambou": ("regression", ["brent", "eurusd", "ttf"]),
+    "osier": ("regression", ["brent", "eurusd", "ttf"]),
+    "bagasse": ("regression", ["sucre", "brent", "eurusd"]),
+    "amidon": ("regression", ["cn_amidon", "mais", "ttf", "eurusd"]),
+    "pet": ("regression", ["cn_pet", "brent", "ttf", "eurusd"]),
+    "pp": ("regression", ["cn_pp", "brent", "ttf", "eurusd"]),
+    "ps": ("regression", ["cn_styrene", "brent", "ttf", "eurusd"]),
+    "pebd": ("regression", ["cn_pe", "brent", "ttf", "eurusd"]),
+    "pehd": ("regression", ["cn_pe", "brent", "ttf", "eurusd"]),
+    "pla": ("regression", ["mais", "sucre", "eurusd"]),
     "verre": ("regression", ["cn_verre", "cn_soude", "ttf", "elec_be"]),
     "aluminium": ("direct", ["lme_al"]),
     "zinc": ("direct", ["lme_zn"]),
-    "acier": ("regression", ["cn_hrc", "minerai", "ttf"]),
-    "fer_blanc": ("regression", ["cn_hrc", "lme_sn"]),
+    "acier": ("regression", ["cn_hrc", "minerai", "ttf", "eurusd", "elec_be"]),
+    "fer_blanc": ("regression", ["cn_hrc", "lme_sn", "minerai", "eurusd"]),
 }
 
 
@@ -155,8 +155,9 @@ def _ajuste(rows):
     return np.linalg.solve(A, X.T @ Y)
 
 
-def _test(rows, H, debut, fin):
-    """Rejoue l'estimation sur les cas [debut:fin] sans utiliser de donnée postérieure."""
+def _test(rows, H, debut, fin, w=1.0):
+    """Rejoue l'estimation sur les cas [debut:fin] sans utiliser de donnée postérieure.
+    w dose l'effet des indicateurs (1 = modèle plein, 0 = prix inchangé)."""
     errs, naive = [], []
     for i in range(max(0, len(rows) + debut), len(rows) + fin if fin else len(rows)):
         p0 = rows[i][0]
@@ -164,36 +165,48 @@ def _test(rows, H, debut, fin):
         if len(train) < 18:
             continue
         b = _ajuste(train)
-        pr, ac = float(np.array(rows[i][1]) @ b), rows[i][2]
+        pr, ac = w * float(np.array(rows[i][1]) @ b), rows[i][2]
         errs.append(abs(math.exp(pr) - math.exp(ac)) / math.exp(ac))
         naive.append(abs(1 - math.exp(ac)) / math.exp(ac))
     return errs, naive
 
 
+DOSAGES = (0.25, 0.5, 0.75, 1.0)
+
+
 def _selection(tgt, ind_mois, ids, H):
-    """Choisit indicateurs et décalage sur les 12 cas les plus anciens de la fenêtre de test,
-    puis mesure l'erreur sur les 12 cas les plus récents (jamais vus lors du choix)."""
+    """1. Choix (indicateurs, décalage, dosage) sur les 12 cas les plus anciens de la fenêtre de test.
+    2. Mesure de l'erreur sur les 12 cas les plus récents, jamais vus lors du choix.
+    3. Si le choix fait moins bien que « prix inchangé » sur ces 12 cas, on retient « prix inchangé »."""
     import itertools
     best = None
-    for n in range(1, len(ids) + 1):
+    for n in range(1, min(3, len(ids)) + 1):
         for sub in itertools.combinations(ids, n):
-            for L in (0, 1, 2):
+            for L in (0, 1, 2, 3):
                 rows = _lignes(tgt, ind_mois, sub, L, H)
                 if len(rows) < 42:
                     continue
-                e, nv = _test(rows, H, -24, -12)
-                if len(e) < 10:
-                    continue
-                score = np.mean(e) / max(np.mean(nv), 1e-9)
-                if best is None or score < best[0]:
-                    best = (score, sub, L, rows)
-    if not best:
+                for w in DOSAGES:
+                    e, nv = _test(rows, H, -24, -12, w)
+                    if len(e) < 10:
+                        break
+                    score = np.mean(e) / max(np.mean(nv), 1e-9)
+                    if best is None or score < best[0]:
+                        best = (score, sub, L, w, rows)
+    # erreur de « prix inchangé » sur les 12 derniers cas (toujours calculable si la série est assez longue)
+    months = sorted(tgt)
+    inch = [abs(1 - tgt[_pm(_mi(p) + H)] / tgt[p]) / (tgt[_pm(_mi(p) + H)] / tgt[p])
+            for p in months if _pm(_mi(p) + H) in tgt][-12:]
+    if len(inch) < 10:
         return None
-    _, sub, L, rows = best
-    e, nv = _test(rows, H, -12, None)
-    if len(e) < 10:
-        return None
-    return sub, L, float(np.mean(e)), float(np.mean(nv)), float(np.percentile(e, 80)), len(e)
+    inch_mae, inch_p80 = float(np.mean(inch)), float(np.percentile(inch, 80))
+    if best:
+        _, sub, L, w, rows = best
+        e, nv = _test(rows, H, -12, None, w)
+        if len(e) >= 10 and np.mean(e) < np.mean(nv):
+            return dict(methode="indicateurs", sub=sub, L=L, w=w, mae=float(np.mean(e)), mae_n=float(np.mean(nv)),
+                        p80=float(np.percentile(e, 80)), n=len(e))
+    return dict(methode="inchange", sub=(), L=0, w=0.0, mae=inch_mae, mae_n=inch_mae, p80=inch_p80, n=len(inch))
 
 
 def estimer(series, matieres, ind_data, fx_usd_m, today=None):
@@ -234,27 +247,33 @@ def estimer(series, matieres, ind_data, fx_usd_m, today=None):
         r["base"] = {"p": anchor, "v": round(tgt[anchor], 4 if tgt[anchor] < 10 else 2), "lisse": lisse}
         choix = _selection(tgt, ind_mois, ids, h)
         if not choix:
-            r["raison"] = "Historique commun trop court pour calibrer et contrôler l'estimation"
+            r["raison"] = "Historique trop court pour mesurer l'erreur d'une approximation"
             out[mid] = r
             continue
-        sub, L, mae, mae_n, p80, n = choix
+        sub, L, w, mae, mae_n, p80 = choix["sub"], choix["L"], choix["w"], choix["mae"], choix["mae_n"], choix["p80"]
         r["controle"] = {"horizon_mois": h, "erreur_moy_pct": round(100 * mae, 1), "erreur_prix_inchange_pct": round(100 * mae_n, 1),
-                         "erreur_80_pct": round(100 * p80, 1), "mois_testes": n, "decalage_mois": L}
-        if mae <= 0.04 and mae <= 0.75 * mae_n:
+                         "erreur_80_pct": round(100 * p80, 1), "mois_testes": choix["n"], "decalage_mois": L, "dosage": w}
+        if choix["methode"] == "indicateurs" and mae <= 0.04 and mae <= 0.75 * mae_n:
             fia = "bonne"
-        elif mae <= 0.08 and mae <= 0.9 * mae_n:
+        elif choix["methode"] == "indicateurs" and mae <= 0.08 and mae <= 0.9 * mae_n:
             fia = "moyenne"
         else:
-            r["etat"] = "non_estimable"
-            r["raison"] = (f"Sur les 12 derniers mois testés, à {h} mois d'horizon, l'estimation se serait trompée de {_fr(100 * mae)} % en moyenne, "
-                           f"contre {_fr(100 * mae_n)} % en supposant le prix inchangé : pas assez fiable pour être affichée.")
+            fia = "faible"
+        r["approche"] = choix["methode"]
+        if choix["methode"] == "inchange":
+            v = tgt[anchor]
+            r.update(etat="ok", fiabilite=fia, valeur=round(v, 4 if v < 10 else 2), date=today.isoformat(), bande_pct=round(100 * p80, 1),
+                     var_base=0.0, histo=[], decalage_mois=0, indicateurs=list(ids),
+                     explication=(f"Aucun indicateur de marché n'a fait mieux, sur les 12 derniers mois testés, que de supposer le prix inchangé "
+                                  f"depuis la dernière valeur officielle. L'approximation retenue est donc cette valeur ; sur {h} mois, "
+                                  f"le prix réel s'en est écarté de {_fr(100 * mae)} % en moyenne."))
             out[mid] = r
             continue
         modeles = {}
         for k in range(1, h + 1):
             rows = _lignes(tgt, ind_mois, sub, L, k)
             if len(rows) >= 18:
-                modeles[k] = _ajuste(rows)
+                modeles[k] = w * _ajuste(rows)
         b = modeles.get(h)
         if b is None:
             r["raison"] = "Calibrage impossible à cet horizon"

@@ -121,6 +121,7 @@ select{border:1px solid var(--line);background:var(--surface);border-radius:10px
 .tag-ind{background:#e2f4f5;color:#0b6c74}
 @media (prefers-color-scheme:dark){.tag-est{background:#2f2350;color:#c9b2ff}.tag-ind{background:#123a3e;color:#8fe0e6}}
 .est{margin-top:8px;padding:8px 10px;border-radius:10px;background:#f6f1fe;font-size:13.5px;line-height:1.5}
+.est.est-low{background:var(--surface-2);border:1px dashed #b9a3e6}
 .est.est-na{background:var(--surface-2);color:var(--ink-2)}
 @media (prefers-color-scheme:dark){.est{background:#221a38}}
 .est b{font-size:15px}
@@ -199,7 +200,7 @@ const cls = (x, band = 0.05) => { const d = dirOf(x, band); return d == null ? "
 const arrow = (x, band = 0.05) => { const d = dirOf(x, band); return d == null ? "" : d > 0 ? "▲ " : d < 0 ? "▼ " : "◆ "; };
 const provLab = (o) => !o || !o.prov ? "" : o.jusqu ? ` · provisoire au ${new Date(o.jusqu + "T12:00:00Z").toLocaleDateString("fr-BE", {day: "numeric", month: "long"})}` : " · provisoire";
 const dLab = (d, long) => new Date(d + "T12:00:00Z").toLocaleDateString("fr-BE", long ? {day: "numeric", month: "long", year: "numeric"} : {day: "numeric", month: "short"});
-const FIAB = {bonne: "bonne", moyenne: "moyenne", directe: "cotation directe"};
+const FIAB = {bonne: "bonne", moyenne: "moyenne", faible: "faible", directe: "cotation directe"};
 const statusTag = (o) => !o ? "" : o.prov ? `<span class="tag tag-prov" title="Mois pas encore publié par la source officielle : estimé à partir d'une cotation récente">PROVISOIRE</span>` : `<span class="tag tag-off" title="Valeur publiée par la source officielle">OFFICIEL</span>`;
 function eurLine(s, o) {
   if (!o || !s.unit.startsWith("USD")) return "";
@@ -210,9 +211,9 @@ function estBlock(mid, long) {
   const e = (S.data.estimations || {})[mid];
   if (!e) return "";
   if (e.etat !== "ok") return `<div class="est est-na"><span class="tag tag-est">ESTIMÉ DU JOUR</span> non disponible <span class="c-date">· ${e.etat === "non_estimable" ? "fiabilité insuffisante" : "indicateurs manquants"}</span></div>`;
-  const direct = e.fiabilite === "directe";
-  return `<div class="est"><span class="tag tag-est">${direct ? "COTATION DU JOUR" : "ESTIMÉ DU JOUR"}</span> <b>${fmtV(e.valeur)} ${esc(e.unite)}</b>${e.bande_pct ? ` <span title="Marge d'erreur constatée sur les 24 derniers mois (8 cas sur 10)">± ${NF(1).format(e.bande_pct)} %</span>` : ""}
-    <div class="c-date">au ${dLab(e.date, long)} · ${direct ? "cours de marché converti en euros" : "fiabilité " + FIAB[e.fiabilite]}${e.var_base != null && e.base ? ` · ${fmtPct(e.var_base)} depuis ${pLab(e.base.p)}` : ""}</div></div>`;
+  const direct = e.fiabilite === "directe", inch = e.approche === "inchange";
+  return `<div class="est${e.fiabilite === "faible" ? " est-low" : ""}"><span class="tag tag-est">${direct ? "COTATION DU JOUR" : "ESTIMÉ DU JOUR"}</span> <b>${fmtV(e.valeur)} ${esc(e.unite)}</b>${e.bande_pct ? ` <span title="Écart constaté sur les 12 derniers mois testés (8 cas sur 10)">± ${NF(1).format(e.bande_pct)} %</span>` : ""}
+    <div class="c-date">au ${dLab(e.date, long)} · ${direct ? "cours de marché converti en euros" : "fiabilité " + FIAB[e.fiabilite]}${inch ? ` · ${e.base.lisse ? "moyenne lissée 3 mois" : "valeur"} de ${pLab(e.base.p)} supposée inchangée` : e.var_base != null && e.base ? ` · ${fmtPct(e.var_base)} depuis ${e.base.lisse ? "la moyenne lissée de " : ""}${pLab(e.base.p)}` : ""}</div></div>`;
 }
 function dailySvg(pts, H = 44, W = 120) {
   if (!pts || pts.length < 2) return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><text x="${W / 2}" y="${H / 2 + 4}" text-anchor="middle" font-size="10" fill="var(--ink-3)">${pts && pts.length ? "1 point" : "—"}</text></svg>`;
@@ -517,7 +518,7 @@ function renderMatieres() {
     </select>
     <div class="chips" role="group" aria-label="Familles">${fams.map(f => `<button class="chip" type="button" data-fam="${esc(f)}" aria-pressed="${S.fam === f}">${esc(f)}</button>`).join("")}</div>
   </div>
-  <div class="notice"><b>Lecture :</b> pour l'acheteur, <span class="up-t">▲ rouge = renchérissement</span>, <span class="down-t">▼ vert = détente</span>. La première pastille donne la <b>tendance constatée</b> sur les derniers mois. La seconde donne la <b>perspective</b>, déduite des facteurs qui influencent le prix (pétrole, énergie, maïs, pâte…). Touchez une carte pour voir le graphique et les explications.<br><span class="tag tag-off">OFFICIEL</span> valeur publiée par la source officielle · <span class="tag tag-prov">PROVISOIRE</span> mois pas encore publié, complété par une cotation récente · <span class="tag tag-est">ESTIMÉ DU JOUR</span> calcul en euros à partir des marchés du jour, avec sa marge d'erreur (pas un prix d'achat).</div>
+  <div class="notice"><b>Lecture :</b> pour l'acheteur, <span class="up-t">▲ rouge = renchérissement</span>, <span class="down-t">▼ vert = détente</span>. La première pastille donne la <b>tendance constatée</b> sur les derniers mois. La seconde donne la <b>perspective</b>, déduite des facteurs qui influencent le prix (pétrole, énergie, maïs, pâte…). Touchez une carte pour voir le graphique et les explications.<br><span class="tag tag-off">OFFICIEL</span> valeur publiée par la source officielle · <span class="tag tag-prov">PROVISOIRE</span> mois pas encore publié, complété par une cotation récente · <span class="tag tag-est">ESTIMÉ DU JOUR</span> approximation en euros à partir des marchés du jour, avec sa fiabilité (bonne, moyenne, faible) et sa marge d'erreur mesurée (pas un prix d'achat).</div>
   ${body}`;
   const inp = app.querySelector(".search");
   inp.addEventListener("input", e => { S.q = e.target.value; const pos = e.target.selectionStart; renderMatieres(); const n = app.querySelector(".search"); n.focus(); n.setSelectionRange(pos, pos); });
@@ -567,14 +568,22 @@ function estPanel(m) {
     ${e.indicateurs && e.indicateurs.some(k => M[k]) ? `<p class="hint" style="margin-top:6px"><span class="tag tag-ind">INDICATEURS DU JOUR</span> À suivre quand même, en euros (signal d'évolution, pas un prix d'achat) :</p>
     <table><thead><tr><th>Indicateur</th><th>Dernier cours</th><th>1 mois</th></tr></thead><tbody>${indRows(e.indicateurs)}</tbody></table>` : ""}</div>`;
   const direct = e.fiabilite === "directe";
+  if (e.approche === "inchange") return `<div class="panel" style="border-color:#c9b2ff">
+    <h3><span class="tag tag-est">ESTIMÉ DU JOUR</span> ${fmtV(e.valeur)} ${esc(e.unite)} ± ${NF(1).format(e.bande_pct)} %</h3>
+    <p class="hint">Au ${dLab(e.date, true)} · fiabilité <b>faible</b> · approximation = dernière valeur officielle (${pLab(e.base.p, true)}${e.base.lisse ? ", moyenne lissée 3 mois" : ""}).</p>
+    <p class="hint">${esc(e.explication)} La marge affichée (± ${NF(1).format(e.bande_pct)} %) couvre 8 cas sur 10 : le prix du jour se situe donc très probablement entre ${fmtV(e.valeur * (1 - e.bande_pct / 100))} et ${fmtV(e.valeur * (1 + e.bande_pct / 100))} ${esc(e.unite)}.</p>
+    <p class="hint" style="margin-top:6px"><span class="tag tag-ind">INDICATEURS DU JOUR</span> Testés sans succès, mais utiles pour sentir la direction (en euros, pas un prix d'achat) :</p>
+    <table><thead><tr><th>Indicateur</th><th>Dernier cours</th><th>1 mois</th></tr></thead><tbody>${indRows(e.indicateurs || [])}</tbody></table>
+  </div>`;
   return `<div class="panel" style="border-color:#c9b2ff">
     <h3><span class="tag tag-est">${direct ? "COTATION DU JOUR" : "ESTIMÉ DU JOUR"}</span> ${fmtV(e.valeur)} ${esc(e.unite)}${e.bande_pct ? ` ± ${NF(1).format(e.bande_pct)} %` : ""}</h3>
+    ${e.bande_pct ? `<p class="hint">Fourchette probable (8 cas sur 10) : ${fmtV(e.valeur * (1 - e.bande_pct / 100))} à ${fmtV(e.valeur * (1 + e.bande_pct / 100))} ${esc(e.unite)}.</p>` : ""}
     <p class="hint">Au ${dLab(e.date, true)}${direct ? "" : ` · fiabilité <b>${FIAB[e.fiabilite]}</b>`}${e.base ? ` · dernière valeur officielle : ${fmtV(e.base.v)} ${esc(e.unite)} (${pLab(e.base.p, true)}${e.base.lisse ? ", moyenne lissée 3 mois" : ""}), soit ${fmtPct(e.var_base)}` : ""}.</p>
     <div class="chart" id="ch-est"></div>
     <div class="legend"><span><i style="background:#7a3fd1"></i>${direct ? "Cotation quotidienne en euros" : "Estimation recalculée chaque jour (60 derniers jours)"}</span></div>
     ${direct ? `<p class="hint" style="margin-top:8px">${esc(e.explication)}</p>` : `
     <details><summary>Comment ce chiffre est calculé</summary>
-      <p class="hint" style="margin-top:8px">On part de la dernière valeur officielle (${pLab(e.base.p, true)}) et on y applique l'évolution des indicateurs ci-dessous en euros, ${e.decalage_mois ? `avec ${e.decalage_mois} mois de décalage (délai habituel de répercussion sur le prix de la matière)` : "sur la moyenne de leurs 20 dernières séances"}.${e.decalage_mois ? " Un mouvement récent des indicateurs ne se répercutera donc sur cette estimation qu'après ce décalage." : ""} Les sensibilités sont mesurées sur 2021-2026 ; les indicateurs et le décalage sont ceux qui ont le mieux fonctionné par le passé.</p>
+      <p class="hint" style="margin-top:8px">On part de la dernière valeur officielle (${pLab(e.base.p, true)}) et on y applique l'évolution des indicateurs ci-dessous en euros, ${e.decalage_mois ? `avec ${e.decalage_mois} mois de décalage (délai habituel de répercussion sur le prix de la matière)` : "sur la moyenne de leurs 20 dernières séances"}.${e.decalage_mois ? " Un mouvement récent des indicateurs ne se répercutera donc sur cette estimation qu'après ce décalage." : ""} Les sensibilités sont mesurées sur 2021-2026 ; les indicateurs, le décalage et le dosage (${NF(0).format(100 * (e.controle.dosage || 1))} % de l'effet calculé) sont ceux qui ont le mieux fonctionné sur les 12 mois précédant la période de contrôle.</p>
       <table><thead><tr><th>Indicateur</th><th>Dernier cours</th><th>1 mois</th></tr></thead><tbody>${indRows(e.indicateurs)}</tbody></table>
       <p class="hint" style="margin-top:8px">${(e.sensibilites || []).map(x => `Une hausse de 10 % de « ${esc(M[x.indicateur] ? M[x.indicateur].nom : x.indicateur)} » se traduit en moyenne par ${fmtPct(x.effet_10pct)} sur ${esc(m.nom)}.`).join(" ")}</p>
       <p class="hint">Contrôle : rejouée sur les ${c.mois_testes} derniers mois, à ${c.horizon_mois} mois d'horizon comme aujourd'hui et sans voir les données postérieures, l'estimation s'est trompée de ${NF(1).format(c.erreur_moy_pct)} % en moyenne, contre ${NF(1).format(c.erreur_prix_inchange_pct)} % en supposant le prix inchangé. La marge affichée (± ${NF(1).format(e.bande_pct)} %) couvre 8 cas sur 10.</p>
