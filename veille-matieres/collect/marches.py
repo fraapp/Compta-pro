@@ -26,7 +26,6 @@ INDICATEURS = {
     "minerai": dict(nom="Minerai de fer 62 % Fe – contrat à terme", marche="SGX / CME, livré Chine", src="yf", param="TIO=F", conv="usd_t", unite_orig="USD/t", unite="€/t", hist="wb_minerai", famille="Métaux"),
     "brent": dict(nom="Pétrole Brent au comptant", marche="Mer du Nord (EIA, via FRED)", src="fred", param="DCOILBRENTEU", conv="usd", unite_orig="USD/baril", unite="€/baril", hist="wb_brent", famille="Énergie"),
     "ttf": dict(nom="Gaz naturel TTF – contrat à terme", marche="Pays-Bas (ICE Endex)", src="yf", param="TTF=F", conv="eur", unite_orig="€/MWh", unite="€/MWh", hist="wb_gaz", famille="Énergie"),
-    "charbon": dict(nom="Charbon API2 Rotterdam – contrat à terme", marche="ICE, livré Europe du Nord-Ouest", src="yf", param="MTF=F", conv="usd_t", unite_orig="USD/t", unite="€/t", hist="wb_charbon", famille="Énergie"),
     "elec_be": dict(nom="Électricité Belgique – prix spot day-ahead (moyenne du jour)", marche="EPEX Spot, zone Belgique (Energy-Charts)", src="ec", param="BE", conv="eur", unite_orig="€/MWh", unite="€/MWh", famille="Énergie"),
     "cn_pe": dict(nom="Polyéthylène linéaire (LLDPE) – contrat à terme", marche="Bourse de Dalian (DCE), Chine", src="sina", param="L0", conv="cny_tva", unite_orig="CNY/t TVA 13 % incl.", unite="€/t HT", famille="Plastiques"),
     "cn_pp": dict(nom="Polypropylène (PP) – contrat à terme", marche="Bourse de Dalian (DCE), Chine", src="sina", param="PP0", conv="cny_tva", unite_orig="CNY/t TVA 13 % incl.", unite="€/t HT", famille="Plastiques"),
@@ -259,6 +258,7 @@ def pour_json(ind_data, liens):
             "var_veille": None if x.get("mensuel") else pct(v_last, v1),
             "var_1m": pct(v_last, avant(30)), "var_12m": pct(v_last, avant(365)),
             "obs": [[d, round(v, 4)] for d, v in j[-400:]],
+            "mois": {p: round(v, 4) for p, v in x["mois"].items()},
             "lie_a": liens.get(iid, []),
         }
     return res

@@ -43,7 +43,7 @@ MODELES = {
     "verre": ("regression", ["cn_verre", "cn_soude", "ttf", "elec_be"]),
     "aluminium": ("direct", ["lme_al"]),
     "zinc": ("direct", ["lme_zn"]),
-    "acier": ("regression", ["cn_hrc", "minerai", "charbon"]),
+    "acier": ("regression", ["cn_hrc", "minerai", "ttf"]),
     "fer_blanc": ("regression", ["cn_hrc", "lme_sn"]),
 }
 

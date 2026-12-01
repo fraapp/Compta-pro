@@ -321,7 +321,6 @@ FRESH = {
     "wb_etain": ("wm", "LME_Sn_cash", "chaine"),
     "wb_brent": ("fred", "DCOILBRENTEU", "chaine"),
     "wb_gaz": ("yf", "TTF=F", "chaine"),
-    "wb_charbon": ("yf", "MTF=F", "chaine"),
     "wb_mais": ("yf", "ZC=F", "chaine"),
     "wb_sucre": ("yf", "SB=F", "chaine"),
     "wb_minerai": ("yf", "TIO=F", "chaine"),
@@ -332,7 +331,7 @@ FRESH = {
 FRESH_SOURCES = {
     "wm": dict(nom="Westmetall – cours officiels LME au comptant (quotidiens)", url="https://www.westmetall.com/en/markdaten.php", acces="Page publique", cadence="Quotidienne (jours de bourse)", droits="Cours LME : usage interne uniquement, licence LME requise pour toute rediffusion"),
     "fred": dict(nom="FRED (Réserve fédérale de Saint-Louis) – Brent au comptant, source EIA (quotidien)", url="https://fred.stlouisfed.org/series/DCOILBRENTEU", acces="Téléchargement public gratuit", cadence="Quotidienne, quelques jours de décalage", droits="Données publiques EIA"),
-    "yf": dict(nom="Yahoo Finance – contrats à terme (gaz TTF, charbon, maïs, sucre, minerai de fer)", url="https://finance.yahoo.com/", acces="Accès public non officiel, sans garantie", cadence="Quotidienne", droits="Indicatif, usage interne uniquement"),
+    "yf": dict(nom="Yahoo Finance – contrats à terme (gaz TTF, maïs, sucre, minerai de fer)", url="https://finance.yahoo.com/", acces="Accès public non officiel, sans garantie", cadence="Quotidienne", droits="Indicatif, usage interne uniquement"),
     "ecbd": dict(nom="Banque centrale européenne – taux de change quotidiens", url="https://data.ecb.europa.eu/", acces="API publique", cadence="Quotidienne (vers 16 h)", droits="Réutilisation libre avec mention de la source"),
     "lr": dict(nom="letsrecycle.com – prix des vieux cartons OCC 1.05 au Royaume-Uni (sortie usine, £/t)", url="https://www.letsrecycle.com/prices/waste-paper/uk-domestic-mill-prices/", acces="Page publique", cadence="Mensuelle, publiée vers le 22 du mois en cours", droits="Indicateur de marché, usage interne"),
 }
