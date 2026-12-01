@@ -2,7 +2,9 @@ name: Actualiser les cours
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 5 * * 1,4"
+    # chaque jour ouvrable : le matin (publications officielles) et l'après-midi (LME, BCE, Brent)
+    - cron: "17 5 * * 1-5"
+    - cron: "23 15 * * 1-5"
   push:
     branches: [main]
     paths: [veille-matieres/collect/**, .github/workflows/collecte-matieres.yml]

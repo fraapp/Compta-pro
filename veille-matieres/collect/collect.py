@@ -2,7 +2,9 @@
 
 Sources gratuites uniquement : Banque mondiale (Pink Sheet mensuel), Eurostat Comext
 (valeurs unitaires d'importation UE-27 depuis l'extra-UE), Eurostat (indices de prix à la
-production), BCE (taux de change). Écrit veille-matieres/data/data.json et tient un journal
+production), BCE (taux de change), complétées par des cours récents (LME via Westmetall, Brent via FRED,
+BCE quotidien, contrats à terme via Yahoo Finance, OCC via letsrecycle) qui fournissent des
+points provisoires pour les mois pas encore publiés. Écrit veille-matieres/data/data.json et tient un journal
 des révisions dans veille-matieres/data/journal.json.
 """
 import json, os, re, sys, time, datetime, urllib.request, urllib.error, io
@@ -292,8 +294,190 @@ def _consecutive(ps):
     return all(_mi(ps[i + 1]) - _mi(ps[i]) == 1 for i in range(len(ps) - 1))
 
 
+# --------------------------------------------------------------------------- cours récents
+# Les séries officielles sont mensuelles et publiées avec retard. Pour les mois qui manquent
+# encore, on ajoute des points PROVISOIRES calculés à partir de cotations plus fraîches :
+#   valeur provisoire = dernière valeur officielle × (moyenne du mois / moyenne du mois officiel)
+# (chaînage : la série garde son niveau et sa définition, seule l'évolution récente est reprise).
+# Les points provisoires sont remplacés par la valeur officielle dès sa publication.
+MOIS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+MIN_JOURS_MOIS_EN_COURS = 3
+
+FRESH = {
+    # série officielle : (source, paramètre, méthode)
+    "wb_aluminium": ("wm", "LME_Al_cash", "chaine"),
+    "wb_zinc": ("wm", "LME_Zn_cash", "chaine"),
+    "wb_etain": ("wm", "LME_Sn_cash", "chaine"),
+    "wb_brent": ("fred", "DCOILBRENTEU", "chaine"),
+    "wb_gaz": ("yf", "TTF=F", "chaine"),
+    "wb_charbon": ("yf", "MTF=F", "chaine"),
+    "wb_mais": ("yf", "ZC=F", "chaine"),
+    "wb_sucre": ("yf", "SB=F", "chaine"),
+    "wb_minerai": ("yf", "TIO=F", "chaine"),
+    "ecb_usd": ("ecbd", "USD", "direct"),
+    "ecb_gbp": ("ecbd", "GBP", "direct"),
+    "cx_occ": ("lr", "OCC 1.05", "chaine_gbp"),
+}
+FRESH_SOURCES = {
+    "wm": dict(nom="Westmetall – cours officiels LME au comptant (quotidiens)", url="https://www.westmetall.com/en/markdaten.php", acces="Page publique", cadence="Quotidienne (jours de bourse)", droits="Cours LME : usage interne uniquement, licence LME requise pour toute rediffusion"),
+    "fred": dict(nom="FRED (Réserve fédérale de Saint-Louis) – Brent au comptant, source EIA (quotidien)", url="https://fred.stlouisfed.org/series/DCOILBRENTEU", acces="Téléchargement public gratuit", cadence="Quotidienne, quelques jours de décalage", droits="Données publiques EIA"),
+    "yf": dict(nom="Yahoo Finance – contrats à terme (gaz TTF, charbon, maïs, sucre, minerai de fer)", url="https://finance.yahoo.com/", acces="Accès public non officiel, sans garantie", cadence="Quotidienne", droits="Indicatif, usage interne uniquement"),
+    "ecbd": dict(nom="Banque centrale européenne – taux de change quotidiens", url="https://data.ecb.europa.eu/", acces="API publique", cadence="Quotidienne (vers 16 h)", droits="Réutilisation libre avec mention de la source"),
+    "lr": dict(nom="letsrecycle.com – prix des vieux cartons OCC 1.05 au Royaume-Uni (sortie usine, £/t)", url="https://www.letsrecycle.com/prices/waste-paper/uk-domestic-mill-prices/", acces="Page publique", cadence="Mensuelle, publiée vers le 22 du mois en cours", droits="Indicateur de marché, usage interne"),
+}
+fresh_status = {}
+
+
+def _strip(html):
+    txt = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S | re.I)
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    return re.sub(r"[ \t\r\f\v]+", " ", txt.replace("&nbsp;", " ").replace("&#160;", " "))
+
+
+def daily_wm(field):
+    html = get(f"https://www.westmetall.com/en/markdaten.php?action=table&field={field}").decode("utf8", "ignore")
+    out = {}
+    pat = r"(\d{1,2})\.\s*(" + "|".join(MOIS_EN) + r")\s+(\d{4})\s+([\d,]+\.\d+)"
+    for d, mo, y, v in re.findall(pat, _strip(html)):
+        out[f"{y}-{MOIS_EN.index(mo) + 1:02d}-{int(d):02d}"] = float(v.replace(",", ""))
+    return out
+
+
+def daily_fred(sid):
+    since = (datetime.date.today() - datetime.timedelta(days=400)).isoformat()
+    txt = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={since}").decode("utf8")
+    out = {}
+    for ln in txt.strip().splitlines()[1:]:
+        c = ln.split(",")
+        try:
+            out[c[0]] = float(c[1])
+        except (ValueError, IndexError):
+            pass  # « . » = jour sans cotation
+    return out
+
+
+def daily_yf(ticker):
+    d = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=1y&interval=1d"))
+    r = d["chart"]["result"][0]
+    closes = r["indicators"]["quote"][0]["close"]
+    out = {}
+    for ts, v in zip(r.get("timestamp") or [], closes):
+        if v:
+            out[datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).date().isoformat()] = float(v)
+    return out
+
+
+def daily_ecb(cur):
+    since = (datetime.date.today() - datetime.timedelta(days=400)).isoformat()
+    txt = get(f"https://data-api.ecb.europa.eu/service/data/EXR/D.{cur}.EUR.SP00.A?format=csvdata&startPeriod={since}").decode("utf8")
+    lines = txt.strip().splitlines()
+    hdr = lines[0].split(",")
+    ip, iv = hdr.index("TIME_PERIOD"), hdr.index("OBS_VALUE")
+    out = {}
+    for ln in lines[1:]:
+        c = ln.split(",")
+        try:
+            out[c[ip]] = float(c[iv])
+        except (ValueError, IndexError):
+            pass
+    return out
+
+
+def monthly_lr(label):
+    """letsrecycle : {AAAA-MM: milieu de fourchette £/t} pour l'année en cours et la précédente."""
+    out = {}
+    y0 = datetime.date.today().year
+    for y in (y0 - 1, y0):
+        try:
+            html = get(f"https://www.letsrecycle.com/prices/waste-paper/uk-domestic-mill-prices/{y}-domestic-mill-prices/").decode("utf8", "ignore")
+        except Exception:
+            continue
+        txt = _strip(html)
+        mt = re.search(re.escape(label) + r"\*?\s+(?=\d+\s*-\s*\d+)", txt)
+        if not mt:
+            continue
+        seg = txt[mt.end(): mt.end() + 600]
+        seg = re.split(r"[A-Za-z]{3,}", seg, maxsplit=1)[0]  # jusqu'à la ligne suivante
+        cells = re.findall(r"(\d+)\s*-\s*(\d+)", seg)
+        for m, (a, b) in enumerate(cells[:12]):
+            out[f"{y}-{m + 1:02d}"] = {"v": (float(a) + float(b)) / 2, "n": 1, "jusqu": None}
+    return out
+
+
+def to_monthly(daily):
+    acc = {}
+    for d, v in sorted(daily.items()):
+        a = acc.setdefault(d[:7], {"s": 0.0, "n": 0, "jusqu": d})
+        a["s"] += v; a["n"] += 1; a["jusqu"] = d
+    return {p: {"v": a["s"] / a["n"], "n": a["n"], "jusqu": a["jusqu"]} for p, a in acc.items()}
+
+
+def collect_fresh():
+    """Retourne {série: {AAAA-MM: {v, n, jusqu}}} et renseigne fresh_status par source."""
+    res, errs = {}, {}
+    fetch = {"wm": daily_wm, "fred": daily_fred, "yf": daily_yf, "ecbd": daily_ecb}
+    for sid, (src, param, _) in FRESH.items():
+        try:
+            if src == "lr":
+                res[sid] = monthly_lr(param)
+            else:
+                res[sid] = to_monthly(fetch[src](param))
+            if not res[sid]:
+                raise RuntimeError("aucune cotation lue")
+        except Exception as e:
+            errs.setdefault(src, []).append(f"{param}: {str(e)[:120]}")
+        time.sleep(0.5)
+    today = datetime.date.today().isoformat()
+    for src in FRESH_SOURCES:
+        lus = [sid for sid, f in FRESH.items() if f[0] == src and res.get(sid)]
+        derniers = [max((m["jusqu"] or p) for p, m in res[sid].items()) for sid in lus]
+        if errs.get(src):
+            fresh_status[src] = {"ok": bool(lus), "detail": ("Partiellement lue. " if lus else "Source indisponible : ") + "; ".join(errs[src])}
+        else:
+            fresh_status[src] = {"ok": True, "detail": f"Dernière cotation lue : {max(derniers)}" if derniers else "OK"}
+    return res
+
+
+def add_provisional(sid, obs, fresh, fx_obs=None):
+    """Ajoute les mois manquants (marqués prov) à la suite de la série officielle."""
+    f = FRESH.get(sid)
+    m = fresh.get(sid)
+    if not f or not m or not obs:
+        return obs, 0
+    src, _, method = f
+    cur_month = datetime.date.today().strftime("%Y-%m")
+    anchor = obs[-1]
+    fxm = {o["p"]: o["v"] for o in (fx_obs or [])}
+
+    def level(p):
+        x = m.get(p)
+        if not x:
+            return None
+        if method == "chaine_gbp":  # £ → € avec le taux BCE du mois (1 € = x £)
+            return x["v"] / fxm[p] if fxm.get(p) else None
+        return x["v"]
+
+    base = level(anchor["p"]) if method != "direct" else None
+    if method != "direct" and not base:
+        return obs, 0
+    added = []
+    for p in sorted(k for k in m if k > anchor["p"]):
+        x = m[p]
+        if p == cur_month and x["n"] < MIN_JOURS_MOIS_EN_COURS and src != "lr":
+            continue
+        lv = level(p)
+        if lv is None:
+            continue
+        v = lv if method == "direct" else anchor["v"] * lv / base
+        o = {"p": p, "v": round(v, 6 if v < 10 else 2), "prov": True, "src_prov": src}
+        if p == cur_month and src != "lr":
+            o["jusqu"] = x["jusqu"]
+        added.append(o)
+    return obs + added, len(added)
+
+
 SOURCES = {
-    "wb": dict(nom="Banque mondiale – Pink Sheet (prix mensuels des matières premières)", url="https://www.worldbank.org/en/research/commodity-markets", acces="Téléchargement officiel gratuit", cadence="Mensuelle, publiée début du mois suivant", droits="Données ouvertes Banque mondiale (CC BY 4.0)"),
+    "wb":dict(nom="Banque mondiale – Pink Sheet (prix mensuels des matières premières)", url="https://www.worldbank.org/en/research/commodity-markets", acces="Téléchargement officiel gratuit", cadence="Mensuelle, publiée début du mois suivant", droits="Données ouvertes Banque mondiale (CC BY 4.0)"),
     "ecb": dict(nom="Banque centrale européenne – taux de change de référence", url="https://data.ecb.europa.eu/", acces="API publique", cadence="Mensuelle (moyenne des taux quotidiens)", droits="Réutilisation libre avec mention de la source"),
     "es": dict(nom="Eurostat – indices des prix à la production industrielle (sts_inpp_m)", url="https://ec.europa.eu/eurostat/databrowser/view/sts_inpp_m/default/table", acces="API publique", cadence="Mensuelle, environ 1 mois de décalage", droits="Réutilisation libre avec mention « Source : Eurostat »"),
     "cx": dict(nom="Eurostat Comext – commerce extérieur UE (DS-045409)", url="https://ec.europa.eu/eurostat/comext/newxtweb/", acces="API publique", cadence="Mensuelle, environ 46 jours de décalage", droits="Réutilisation libre avec mention « Source : Eurostat »"),
@@ -308,6 +492,12 @@ def main():
         except Exception as e:
             status[name] = {"ok": False, "detail": f"Source indisponible : {e}"}
             log.append(f"{name}: {e}")
+    try:
+        fresh = collect_fresh()
+    except Exception as e:  # les cours récents ne doivent jamais bloquer la collecte officielle
+        fresh = {}
+        for k in FRESH_SOURCES:
+            fresh_status.setdefault(k, {"ok": False, "detail": f"Source indisponible : {e}"})
 
     path = os.path.join(DATA_DIR, "data.json")
     old = {}
@@ -320,12 +510,15 @@ def main():
 
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     series = {}
-    stats = {"nouveaux": 0, "revises": 0}
+    stats = {"nouveaux": 0, "revises": 0, "provisoires": 0}
     journal_path = os.path.join(DATA_DIR, "journal.json")
     journal = json.load(open(journal_path, encoding="utf8")) if os.path.exists(journal_path) else []
-    for sid, meta in SERIES.items():
+    # les taux de change d'abord : ils servent à convertir les cours en livres
+    order = ["ecb_usd", "ecb_gbp"] + [k for k in SERIES if k not in ("ecb_usd", "ecb_gbp")]
+    for sid in order:
+        meta = SERIES[sid]
         obs = out.get(sid)
-        prev = old_series.get(sid, {}).get("obs", [])
+        prev = [o for o in old_series.get(sid, {}).get("obs", []) if not o.get("prov")]
         if not obs and prev:
             # source en échec : on conserve le dernier état validé (CDC p.10)
             obs = prev
@@ -337,13 +530,19 @@ def main():
             elif abs(prev_map[o["p"]] - o["v"]) > 1e-9:
                 stats["revises"] += 1
                 journal.append({"date": now, "serie": sid, "periode": o["p"], "avant": prev_map[o["p"]], "apres": o["v"]})
+        obs, n_prov = add_provisional(sid, obs or [], fresh, (series.get("ecb_gbp") or {}).get("obs"))
+        stats["provisoires"] += n_prov
         m = {k: v for k, v in meta.items() if k not in ("col", "cur")}
         m["source"] = SOURCES[meta["src"]]["nom"]
-        series[sid] = dict(m, obs=obs or [])
+        if sid in FRESH:
+            m["source_prov"] = FRESH_SOURCES[FRESH[sid][0]]["nom"]
+        series[sid] = dict(m, obs=obs)
+    series = {k: series[k] for k in SERIES}
 
     result = {
         "genere_le": now,
         "sources": {k: dict(v, **status.get(k, {"ok": False, "detail": "non exécutée"})) for k, v in SOURCES.items()},
+        "sources_recentes": {k: dict(v, **fresh_status.get(k, {"ok": False, "detail": "non exécutée"})) for k, v in FRESH_SOURCES.items()},
         "series": series,
         "matieres": [dict(m, drivers=[{"serie": s, "effet": e, "pourquoi": w} for s, e, w in m["drivers"]]) for m in MATERIALS],
         "bilan": stats,
@@ -354,11 +553,11 @@ def main():
         sys.exit(1)
     json.dump(result, open(path, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(journal[-2000:], open(journal_path, "w", encoding="utf8"), ensure_ascii=False, indent=0)
-    print(json.dumps({k: v.get("detail") for k, v in result["sources"].items()}, ensure_ascii=False, indent=1))
+    print(json.dumps({k: v.get("detail") for k, v in {**result["sources"], **result["sources_recentes"]}.items()}, ensure_ascii=False, indent=1))
     print("bilan", stats)
     for sid, s in series.items():
         o = s["obs"]
-        print(f"{sid:14} {len(o):3} pts  dernier={o[-1]['p'] + ' ' + str(o[-1]['v']) if o else '—'}")
+        print(f"{sid:14} {len(o):3} pts  dernier={o[-1]['p'] + ' ' + str(o[-1]['v']) + (' (provisoire)' if o[-1].get('prov') else '') if o else '—'}")
 
 
 if __name__ == "__main__":

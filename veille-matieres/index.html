@@ -114,6 +114,7 @@ select{border:1px solid var(--line);background:var(--surface);border-radius:10px
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);border-radius:8px;padding:6px 9px;font-size:12.5px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-10px;display:none;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin-top:6px}
 .legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.legend i.dotp{background:repeating-linear-gradient(90deg,var(--serie) 0 3px,transparent 3px 6px)!important}
 .legend i.dash{background:repeating-linear-gradient(90deg,var(--serie-2) 0 5px,transparent 5px 8px)!important}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:7px 6px;border-bottom:1px solid var(--grid);text-align:right}
@@ -184,6 +185,7 @@ const fmtPct = (x) => x == null ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + N
 const dirOf = (x, band) => x == null ? null : x > band ? 1 : x < -band ? -1 : 0;
 const cls = (x, band = 0.05) => { const d = dirOf(x, band); return d == null ? "na-t" : d > 0 ? "up-t" : d < 0 ? "down-t" : "flat-t"; };
 const arrow = (x, band = 0.05) => { const d = dirOf(x, band); return d == null ? "" : d > 0 ? "▲ " : d < 0 ? "▼ " : "◆ "; };
+const provLab = (o) => !o || !o.prov ? "" : o.jusqu ? ` · provisoire au ${new Date(o.jusqu + "T12:00:00Z").toLocaleDateString("fr-BE", {day: "numeric", month: "long"})}` : " · provisoire";
 const KIND = {marche: "Cotation de marché", import: "Valeur d'importation", indice: "Indice"};
 const UNIT_SHORT = (s) => s.kind === "indice" ? "pts" : s.unit;
 
@@ -255,7 +257,7 @@ function phrase(mat, a) {
   if (a.v1 != null) parts.push(`${fmtPct(a.v1)} sur 1 mois`);
   if (a.v3 != null) parts.push(`${fmtPct(a.v3)} sur 3 mois`);
   if (a.v12 != null) parts.push(`${fmtPct(a.v12)} sur 12 mois`);
-  let s = `${nom} : ${parts.join(", ") || "variation non calculable"} (dernier point ${pLab(a.last.p, true)}).`;
+  let s = `${nom} : ${parts.join(", ") || "variation non calculable"} (dernier point ${pLab(a.last.p, true)}${a.last.prov ? ", provisoire" : ""}).`;
   const c = a.tend.code;
   if (c === "hausse") s += " La hausse se confirme sur les deux horizons.";
   else if (c === "baisse") s += " La baisse se confirme sur les deux horizons.";
@@ -349,11 +351,15 @@ function lineChart(el, lines, opt) {
   g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${H - pad.b}" y2="${H - pad.b}" stroke="var(--line)"/>`;
   let paths = "";
   vis.forEach(l => {
-    let d = "", pi = null;
-    l.pts.forEach(o => { const i = mi(o.p); d += (pi == null || i - pi > 2 ? "M" : "L") + X(i).toFixed(1) + " " + Y(o[l.key]).toFixed(1); pi = i; });
+    let d = "", pi = null, dp = "", lastOff = null;
+    l.pts.forEach(o => { const i = mi(o.p), xy = X(i).toFixed(1) + " " + Y(o[l.key]).toFixed(1);
+      if (o.prov) { dp += (dp ? "L" : (lastOff ? "M" + lastOff + "L" : "M")) + xy; }
+      else { d += (pi == null || i - pi > 2 ? "M" : "L") + xy; pi = i; lastOff = xy; } });
     paths += `<path d="${d}" fill="none" stroke="${l.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${l.dash ? 'stroke-dasharray="6 4"' : ""}/>`;
+    if (dp) { paths += `<path d="${dp}" fill="none" stroke="${l.color}" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>`;
+      l.pts.filter(o => o.prov).forEach(o => { paths += `<circle cx="${X(mi(o.p))}" cy="${Y(o[l.key])}" r="3.5" fill="var(--surface)" stroke="${l.color}" stroke-width="1.5"/>`; }); }
     if (l.markers) l.pts.forEach(o => { paths += `<circle cx="${X(mi(o.p))}" cy="${Y(o[l.key])}" r="${o.faible ? 3.5 : 2.5}" fill="${o.faible ? "var(--surface)" : l.color}" stroke="${l.color}" stroke-width="1.5"/>`; });
-    if (l.pts.length) { const L = l.pts[l.pts.length - 1]; paths += `<circle cx="${X(mi(L.p))}" cy="${Y(L[l.key])}" r="4.5" fill="${l.color}" stroke="var(--surface)" stroke-width="2"/>`; }
+    if (l.pts.length) { const L = l.pts[l.pts.length - 1]; paths += `<circle cx="${X(mi(L.p))}" cy="${Y(L[l.key])}" r="4.5" fill="${L.prov ? "var(--surface)" : l.color}" stroke="${L.prov ? l.color : "var(--surface)"}" stroke-width="2"/>`; }
   });
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(opt.label || "")}">${g}${paths}<line class="cross" y1="${pad.t}" y2="${H - pad.b}" stroke="var(--ink-3)" stroke-dasharray="3 3" visibility="hidden"/><g class="dots"></g><rect x="${pad.l}" y="0" width="${W - pad.l - pad.r}" height="${H}" fill="transparent" class="hit"/></svg><div class="tip"></div>`;
   const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), cross = svg.querySelector(".cross"), dots = svg.querySelector(".dots");
@@ -365,7 +371,7 @@ function lineChart(el, lines, opt) {
     if (!rows.length) { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); dots.innerHTML = ""; return; }
     const x = X(i); cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
     dots.innerHTML = rows.map(({l, o}) => `<circle cx="${x}" cy="${Y(o[l.key])}" r="5" fill="${l.color}" stroke="var(--surface)" stroke-width="2"/>`).join("");
-    tip.innerHTML = `<b>${pLab(pOf(i), true)}</b>` + rows.map(({l, o}) => `<br>${rows.length > 1 ? esc(l.name) + " : " : ""}${fmtV(o[l.key])} ${esc(opt.unit || "")}${o.t != null && l.key === "v" ? ` · ${NF(0).format(o.t)} t` : ""}${o.faible ? " · volume faible" : ""}`).join("");
+    tip.innerHTML = `<b>${pLab(pOf(i), true)}</b>` + rows.map(({l, o}) => `<br>${rows.length > 1 ? esc(l.name) + " : " : ""}${fmtV(o[l.key])} ${esc(opt.unit || "")}${o.t != null && l.key === "v" ? ` · ${NF(0).format(o.t)} t` : ""}${o.faible ? " · volume faible" : ""}${provLab(o)}`).join("");
     const topY = Math.min(...rows.map(({l, o}) => Y(o[l.key])));
     tip.style.display = "block"; tip.style.left = Math.min(Math.max(x / W * r.width, 70), r.width - 70) + "px"; tip.style.top = (topY / H * r.height) + "px";
   };
@@ -391,7 +397,7 @@ async function load(manual) {
     S.data = d; compute();
     const dt = new Date(d.genere_le);
     document.getElementById("maj").textContent = "Données collectées le " + dt.toLocaleDateString("fr-BE", {day: "numeric", month: "long", year: "numeric"}) + " à " + dt.toLocaleTimeString("fr-BE", {hour: "2-digit", minute: "2-digit"});
-    if (manual) toast(before && before === d.genere_le ? "Aucun nouveau relevé depuis la dernière collecte. Collecte automatique le lundi et le jeudi." : "Cours mis à jour.");
+    if (manual) toast(before && before === d.genere_le ? "Aucun nouveau relevé depuis la dernière collecte. Collecte automatique chaque jour ouvrable vers 16 h." : "Cours mis à jour.");
     render();
   } catch (e) {
     if (S.data) toast("Actualisation impossible : les derniers cours validés restent affichés.");
@@ -412,7 +418,7 @@ function card(m) {
   const price = a.last ? `${fmtV(a.last.v)}<small>${esc(UNIT_SHORT(s))}</small>` : `<span class="na-t">Pas de cours</span>`;
   return `<button class="card" type="button" data-id="${m.id}" aria-label="Ouvrir la fiche ${esc(m.nom)}">
     <div class="c-head"><div><div class="c-name">${esc(m.nom)}</div><div class="c-grade">${esc(s.grade)}</div></div><span class="kind">${KIND[s.kind]}</span></div>
-    <div class="c-mid"><div><div class="price">${price}</div><div class="c-date">${a.last ? pLab(a.last.p, true) : "—"} · ${esc(s.geo)}</div></div>${sparkline(s.obs)}</div>
+    <div class="c-mid"><div><div class="price">${price}</div><div class="c-date">${a.last ? pLab(a.last.p, true) + provLab(a.last) : "—"} · ${esc(s.geo)}</div></div>${sparkline(s.obs)}</div>
     <div class="vars">${varCell("1 mois", a.v1)}${varCell("3 mois", a.v3)}${varCell("6 mois", a.v6)}${varCell("12 mois", a.v12)}</div>
     <div class="badges"><span class="badge ${a.tend ? a.tend.cl : "b-warn"}" title="Tendance constatée">${a.tend ? icon(a.tend.code) + esc(a.tend.label) : "Série insuffisante"}</span><span class="badge ${p.cl}" title="Perspective d'après les facteurs">${pIcon(p.code)}${esc(p.label)}</span></div>
   </button>`;
@@ -488,10 +494,10 @@ function seriesPanel(sid, title, months) {
     <p class="hint">${KIND[s.kind]} · ${esc(s.unit)} · ${esc(s.geo)}${s.code ? " · code NC " + esc(s.code) : ""}</p>
     <div class="ranges" data-for="${sid}">${[[6,"6 mois"],[12,"1 an"],[24,"2 ans"],[60,"5 ans"]].map(([n, l]) => `<button class="chip" type="button" data-n="${n}" aria-pressed="${(S.range[sid] || months) === n}">${l}</button>`).join("")}</div>
     <div class="chart" id="${id}"></div>
-    <div class="legend"><span><i style="background:var(--serie)"></i>${s.kind === "import" ? "Valeur mensuelle" : "Cours"}</span>${s.kind === "import" ? `<span><i class="dash"></i>Moyenne lissée 3 mois</span><span>○ point à faible volume (&lt; ${S.data.seuil_tonnes} t), exclu de la tendance</span>` : ""}</div>
+    <div class="legend"><span><i style="background:var(--serie)"></i>${s.kind === "import" ? "Valeur mensuelle" : "Cours"}</span>${(s.obs || []).some(o => o.prov) ? `<span><i class="dotp"></i>○ Provisoire (cours récents)</span>` : ""}${s.kind === "import" ? `<span><i class="dash"></i>Moyenne lissée 3 mois</span><span>○ point à faible volume (&lt; ${S.data.seuil_tonnes} t), exclu de la tendance</span>` : ""}</div>
     <details><summary>Voir les ${Math.min(24, (s.obs || []).length)} derniers points</summary>
       <table><thead><tr><th>Période</th><th>Valeur</th>${s.kind === "import" ? "<th>Tonnes</th><th>Lissée 3 m.</th>" : ""}<th>Var.</th></tr></thead><tbody>
-      ${(s.obs || []).slice(-24).reverse().map((o, i, arr) => { const pr = arr[i + 1]; const vv = pr && mi(o.p) - mi(pr.p) === 1 ? pct(o.v, pr.v) : null; return `<tr><td>${pLab(o.p, true)}</td><td>${fmtV(o.v)}</td>${s.kind === "import" ? `<td>${NF(0).format(o.t)}${o.faible ? " (faible)" : ""}</td><td>${o.lisse ? fmtV(o.lisse) : "—"}</td>` : ""}<td class="${cls(vv)}">${fmtPct(vv)}</td></tr>`; }).join("")}
+      ${(s.obs || []).slice(-24).reverse().map((o, i, arr) => { const pr = arr[i + 1]; const vv = pr && mi(o.p) - mi(pr.p) === 1 ? pct(o.v, pr.v) : null; return `<tr><td>${pLab(o.p, true)}${o.prov ? `<div class="c-date">${provLab(o).slice(3)}</div>` : ""}</td><td>${fmtV(o.v)}</td>${s.kind === "import" ? `<td>${o.t != null ? NF(0).format(o.t) : "—"}${o.faible ? " (faible)" : ""}</td><td>${o.lisse ? fmtV(o.lisse) : "—"}</td>` : ""}<td class="${cls(vv)}">${fmtPct(vv)}</td></tr>`; }).join("")}
       </tbody></table></details>
   </div>`;
 }
@@ -513,7 +519,7 @@ function renderFiche(id) {
   <button class="btn btn-ghost back" type="button" id="back">← Toutes les matières</button>
   <div class="f-head">
     <div><div class="kind" style="display:inline-block;margin-bottom:6px">${esc(m.famille)} · ${KIND[s.kind]}</div><h2>${esc(m.nom)}</h2><div class="c-grade">${esc(s.label)}</div></div>
-    <div style="text-align:right"><div class="f-big">${a.last ? fmtV(a.last.v) + ` <small style="font-size:16px;color:var(--ink-2)">${esc(UNIT_SHORT(s))}</small>` : "Pas de cours"}</div><div class="c-date">${a.last ? pLab(a.last.p, true) : ""}${esc(eurEquiv(s, a.last))}</div></div>
+    <div style="text-align:right"><div class="f-big">${a.last ? fmtV(a.last.v) + ` <small style="font-size:16px;color:var(--ink-2)">${esc(UNIT_SHORT(s))}</small>` : "Pas de cours"}</div><div class="c-date">${a.last ? pLab(a.last.p, true) + provLab(a.last) : ""}${esc(eurEquiv(s, a.last))}</div></div>
   </div>
   <div class="cols">
     <div>${seriesPanel(m.main, "Évolution du cours", 24)}</div>
@@ -543,7 +549,7 @@ function renderFiche(id) {
       return `<div class="drv"><div class="t"><span>${esc(ds.court)}</span><span class="${cls(it.ch, FACTOR_BAND)}">${arrow(it.ch, FACTOR_BAND)}${fmtPct(it.ch)}</span></div>
       <div class="w">${esc(it.pourquoi)}</div>
       <div class="chart" id="ch-${it.serie}-d"></div>
-      <div class="c-date">${da.last ? `${fmtV(da.last.v)} ${esc(UNIT_SHORT(ds))} · ${pLab(da.last.p)} · variation sur ${it.hz}` : "Pas de donnée"}</div>
+      <div class="c-date">${da.last ? `${fmtV(da.last.v)} ${esc(UNIT_SHORT(ds))} · ${pLab(da.last.p)}${provLab(da.last)} · variation sur ${it.hz}` : "Pas de donnée"}</div>
       <div class="e">${eff}</div></div>`; }).join("")}</div>
   </div>
   ${m.comp.map(c => seriesPanel(c, "Repère complémentaire : " + S.data.series[c].label, 24)).join("")}
@@ -557,6 +563,7 @@ function renderFiche(id) {
       ${s.libelle_officiel ? `<dt>Libellé officiel (Eurostat)</dt><dd>${esc(s.libelle_officiel)}</dd>` : ""}
       <dt>Source</dt><dd><a href="${esc(S.data.sources[s.src].url)}" target="_blank" rel="noopener">${esc(s.source)}</a></dd>
       <dt>Cadence</dt><dd>${esc(S.data.sources[s.src].cadence)}</dd>
+      ${s.source_prov ? `<dt>Cours récents</dt><dd>Les mois pas encore publiés par la source officielle sont estimés à partir de « ${esc(s.source_prov)} » : dernière valeur officielle × évolution de la cotation récente. Ces points sont marqués « provisoire » et remplacés par la valeur officielle dès sa publication.</dd>` : ""}
       ${s.conserve ? `<dt>État</dt><dd class="src-ko">Source indisponible lors de la dernière collecte : dernier état validé conservé.</dd>` : ""}
     </dl>
   </div>`;
@@ -579,7 +586,7 @@ function renderFacteurs() {
   app.innerHTML = `<div class="notice"><b>Facteurs d'influence.</b> Ce sont les coûts amont qui pèsent sur le prix des matières : énergie, pétrole, produits agricoles, minerais et taux de change. Une hausse durable d'un facteur annonce en général une pression sur les matières qui en dépendent, avec quelques semaines à quelques mois de décalage.</div>
   <div class="grid">${ids.map(sid => { const s = S.data.series[sid], a = S.A[sid];
     return `<div class="card" style="cursor:default"><div class="c-head"><div><div class="c-name">${esc(s.court)}</div><div class="c-grade">${esc(s.grade)} · ${esc(s.geo)}</div></div><span class="kind">${KIND[s.kind]}</span></div>
-    <div class="c-mid"><div><div class="price">${a.last ? fmtV(a.last.v) : "—"}<small>${esc(UNIT_SHORT(s))}</small></div><div class="c-date">${a.last ? pLab(a.last.p, true) : ""}</div></div></div>
+    <div class="c-mid"><div><div class="price">${a.last ? fmtV(a.last.v) : "—"}<small>${esc(UNIT_SHORT(s))}</small></div><div class="c-date">${a.last ? pLab(a.last.p, true) + provLab(a.last) : ""}</div></div></div>
     <div class="chart" id="ch-${sid}-f"></div>
     <div class="vars">${varCell("1 mois", a.v1)}${varCell("3 mois", a.v3)}${varCell("6 mois", a.v6)}${varCell("12 mois", a.v12)}</div>
     <div class="c-foot">Influence : ${esc(uses(sid).join(", ") || "—")}</div></div>`; }).join("")}</div>`;
@@ -589,11 +596,15 @@ function renderFacteurs() {
 
 function renderSources() {
   const src = S.data.sources;
-  app.innerHTML = `<div class="panel"><h3>Sources de données</h3><p class="hint">Uniquement des données publiques et gratuites, sans abonnement. Collecte automatique le lundi et le jeudi.</p>
+  app.innerHTML = `<div class="panel"><h3>Sources de données</h3><p class="hint">Uniquement des données publiques et gratuites, sans abonnement. Collecte automatique chaque jour ouvrable vers 16 h (heure de Bruxelles).</p>
   <table><thead><tr><th>Source</th><th>Accès</th><th>Dernière collecte</th></tr></thead><tbody>
   ${Object.entries(src).map(([k, s]) => `<tr><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nom)}</a><div class="c-date">${esc(s.cadence)} · ${esc(s.droits)}</div></td><td>${esc(s.acces)}</td><td class="${s.ok ? "src-ok" : "src-ko"}">${s.ok ? "✓ Réussie" : "✕ Échec"}<div class="c-date" style="font-weight:400">${esc(s.detail || "")}</div></td></tr>`).join("")}
   </tbody></table>
-  <p class="hint" style="margin-top:10px">Bilan de la dernière collecte : ${S.data.bilan.nouveaux} points nouveaux, ${S.data.bilan.revises} points révisés (les révisions sont tracées dans <a href="data/journal.json" target="_blank">le journal</a>). <a href="data/data.json" download>Exporter toutes les observations (JSON)</a>.</p>
+  ${S.data.sources_recentes ? `<h3 style="margin-top:18px">Cours récents (points provisoires)</h3><p class="hint">Ces cotations plus fraîches complètent les mois que les sources officielles n'ont pas encore publiés. Elles servent d'estimation provisoire, jamais de remplacement des séries officielles.</p>
+  <table><thead><tr><th>Source</th><th>Accès</th><th>Dernière collecte</th></tr></thead><tbody>
+  ${Object.entries(S.data.sources_recentes).map(([k, s]) => `<tr><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nom)}</a><div class="c-date">${esc(s.cadence)} · ${esc(s.droits)}</div></td><td>${esc(s.acces)}</td><td class="${s.ok ? "src-ok" : "src-ko"}">${s.ok ? "✓ Réussie" : "✕ Échec"}<div class="c-date" style="font-weight:400">${esc(s.detail || "")}</div></td></tr>`).join("")}
+  </tbody></table>` : ""}
+  <p class="hint" style="margin-top:10px">Bilan de la dernière collecte : ${S.data.bilan.nouveaux} points nouveaux, ${S.data.bilan.revises} points révisés${S.data.bilan.provisoires != null ? `, ${S.data.bilan.provisoires} points provisoires` : ""} (les révisions sont tracées dans <a href="data/journal.json" target="_blank">le journal</a>). <a href="data/data.json" download>Exporter toutes les observations (JSON)</a>.</p>
   <p class="hint">Pour lancer une collecte immédiate : <a href="https://github.com/fraapp/Compta-pro/actions/workflows/collecte-matieres.yml" target="_blank" rel="noopener">GitHub › Actions › Actualiser les cours › Run workflow</a> (environ 2 minutes), puis touchez « Actualiser ».</p></div>
   <div class="panel prose">
     <h3>Comment lire l'application</h3>
@@ -605,7 +616,7 @@ function renderSources() {
     <h3>Perspective</h3>
     <p>Pour chaque matière, 2 à 3 facteurs de coût sont suivis (par exemple le pétrole, le gaz et l'euro/dollar pour les plastiques, ou le maïs pour l'amidon et le PLA). Un facteur en hausse de plus de 2 % sur 3 mois exerce une pression à la hausse, ou à la baisse s'il s'agit de l'euro face au dollar. La perspective résume ces pressions. Elle ne donne aucun chiffre futur : c'est une aide à la décision, à confronter aux offres des fournisseurs.</p>
     <h3>Limites</h3>
-    <p>Les cotations des éditeurs privés (Plastech/PlasticPortal, ChemAnalyst, Fastmarkets, EUROMETAL) ne sont pas utilisées, faute d'abonnement et de droits de réutilisation. Les données Comext paraissent environ 46 jours après le mois concerné. Bagasse, osier et bambou sont suivis par leur famille douanière (« proxy de famille »).</p>
+    <p>Les cotations des éditeurs privés (Plastech/PlasticPortal, ChemAnalyst, Fastmarkets, EUROMETAL) ne sont pas utilisées, faute d'abonnement et de droits de réutilisation. Les données Comext paraissent environ 46 jours après le mois concerné. Pour réduire ce décalage, les mois manquants sont estimés à titre provisoire à partir de cotations plus récentes (métaux LME, Brent, gaz TTF, maïs, sucre, charbon, minerai de fer, euro/dollar, vieux cartons britanniques). Papier, carton, verre, plastiques et pâtes n'ont pas de cotation gratuite plus récente qu'Eurostat. Bagasse, osier et bambou sont suivis par leur famille douanière (« proxy de famille »).</p>
   </div>`;
   S.redraw = null;
 }
