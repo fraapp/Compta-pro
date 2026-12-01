@@ -7,7 +7,9 @@
  "fred": "Dernière cotation lue : 2026-11-24",
  "yf": "Dernière cotation lue : 2026-12-01",
  "ecbd": "Dernière cotation lue : 2026-11-30",
- "lr": "Dernière cotation lue : 2026-11"
+ "lr": "Dernière cotation lue : 2026-11",
+ "sina": "Dernière cotation lue : 2026-12-01",
+ "ec": "Dernière cotation lue : 2026-12-01"
 }
 bilan {'nouveaux': 0, 'revises': 0, 'provisoires': 10}
 wb_aluminium    71 pts  dernier=2026-11 3106.67 (provisoire)
@@ -49,3 +51,51 @@ cx_alu          69 pts  dernier=2026-09 3247.07
 cx_zinc         69 pts  dernier=2026-09 3677.84
 cx_hrc          69 pts  dernier=2026-09 666.24
 cx_ferblanc     69 pts  dernier=2026-09 1016.3
+
+COTATIONS DU JOUR (en euros)
+lme_al       2026-11-30      2,688.64 €/t
+lme_zn       2026-11-30      3,410.13 €/t
+lme_sn       2026-11-30     37,199.38 €/t
+cn_hrc       2026-12-01        390.51 €/t HT
+minerai      2026-11-30         83.27 €/t
+brent        2026-11-24         83.74 €/baril
+ttf          2026-11-30         85.83 €/MWh
+charbon      2025-12-26         81.45 €/t
+elec_be      2026-12-01        217.37 €/MWh
+cn_pe        2026-12-01      1,078.84 €/t HT
+cn_pp        2026-12-01      1,136.23 €/t HT
+cn_styrene   2026-12-01      1,054.66 €/t HT
+cn_pet       2026-12-01        961.74 €/t HT
+cn_pate      2026-12-01        576.85 €/t HT
+cn_offset    2026-12-01        447.66 €/t HT
+occ_uk       2026-11-15        131.69 €/t
+cn_verre     2026-12-01        107.82 €/t HT
+cn_soude     2026-12-01        120.64 €/t HT
+cn_amidon    2026-12-01        295.87 €/t HT
+mais         2026-12-01        165.15 €/t
+sucre        2026-12-01        380.25 €/t
+eurusd       2026-11-30          1.09 USD pour 1 €
+
+COURS ESTIMÉS DU JOUR
+papier          indisponible              indice 2021 = 100 ±% fiab=- err=-% vs inchangé -% Historique commun trop court (11 mois)
+kraft           non_estimable             €/t ±% fiab=- err=3.5% vs inchangé 3.2% Au même horizon (3 mois), l'estimation se serait trompée de 3.5 % en moyenne, contre 3.2 %
+carton          non_estimable             indice 2021 = 100 ±% fiab=- err=1.1% vs inchangé 0.7% Au même horizon (3 mois), l'estimation se serait trompée de 1.1 % en moyenne, contre 0.7 %
+carton_recycle  non_estimable             €/t ±% fiab=- err=5.8% vs inchangé 6.0% Au même horizon (3 mois), l'estimation se serait trompée de 5.8 % en moyenne, contre 6.0 %
+cellulose       non_estimable             €/t ±% fiab=- err=3.8% vs inchangé 3.7% Au même horizon (3 mois), l'estimation se serait trompée de 3.8 % en moyenne, contre 3.7 %
+fibre_bois      non_estimable             €/t ±% fiab=- err=3.5% vs inchangé 3.3% Au même horizon (3 mois), l'estimation se serait trompée de 3.5 % en moyenne, contre 3.3 %
+bois            non_estimable             €/t ±% fiab=- err=4.4% vs inchangé 2.4% Au même horizon (3 mois), l'estimation se serait trompée de 4.4 % en moyenne, contre 2.4 %
+bambou          non_estimable             €/t ±% fiab=- err=6.3% vs inchangé 6.8% Au même horizon (3 mois), l'estimation se serait trompée de 6.3 % en moyenne, contre 6.8 %
+osier           non_estimable             €/t ±% fiab=- err=12.5% vs inchangé 9.1% Au même horizon (3 mois), l'estimation se serait trompée de 12.5 % en moyenne, contre 9.1 
+bagasse         non_estimable             €/t ±% fiab=- err=14.0% vs inchangé 14.0% Au même horizon (3 mois), l'estimation se serait trompée de 14.0 % en moyenne, contre 14.0
+amidon          non_estimable             €/t ±% fiab=- err=4.5% vs inchangé 3.7% Au même horizon (3 mois), l'estimation se serait trompée de 4.5 % en moyenne, contre 3.7 %
+pet             indisponible              €/t ±% fiab=- err=-% vs inchangé -% Pas assez de mois pour contrôler l'estimation
+pp              non_estimable             €/t ±% fiab=- err=7.7% vs inchangé 6.9% Au même horizon (3 mois), l'estimation se serait trompée de 7.7 % en moyenne, contre 6.9 %
+ps              non_estimable             €/t ±% fiab=- err=8.2% vs inchangé 8.0% Au même horizon (3 mois), l'estimation se serait trompée de 8.2 % en moyenne, contre 8.0 %
+pebd            non_estimable             €/t ±% fiab=- err=8.3% vs inchangé 6.9% Au même horizon (3 mois), l'estimation se serait trompée de 8.3 % en moyenne, contre 6.9 %
+pehd            non_estimable             €/t ±% fiab=- err=7.6% vs inchangé 6.4% Au même horizon (3 mois), l'estimation se serait trompée de 7.6 % en moyenne, contre 6.4 %
+pla             non_estimable             €/t ±% fiab=- err=4.3% vs inchangé 4.5% Au même horizon (3 mois), l'estimation se serait trompée de 4.3 % en moyenne, contre 4.5 %
+verre           non_estimable             indice 2021 = 100 ±% fiab=- err=1.1% vs inchangé 0.8% Au même horizon (3 mois), l'estimation se serait trompée de 1.1 % en moyenne, contre 0.8 %
+aluminium       ok                2688.64 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
+zinc            ok                3410.13 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
+acier           ok                 601.34 €/t ±4.2% fiab=moyenne err=3.0% vs inchangé 4.0% 
+fer_blanc       non_estimable             €/t ±% fiab=- err=5.1% vs inchangé 5.0% Au même horizon (3 mois), l'estimation se serait trompée de 5.1 % en moyenne, contre 5.0 %
