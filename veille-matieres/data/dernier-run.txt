@@ -5,24 +5,24 @@
  "cx": "Valeurs unitaires d'importation mensuelles",
  "wm": "Dernière cotation lue : 2026-12-02",
  "fred": "Dernière cotation lue : 2026-12-01",
- "yf": "Dernière cotation lue : 2026-12-02",
- "ecbd": "Dernière cotation lue : 2026-12-02",
+ "yf": "Dernière cotation lue : 2026-12-03",
+ "ecbd": "Dernière cotation lue : 2026-12-03",
  "lr": "Dernière cotation lue : 2026-11",
- "sina": "Dernière cotation lue : 2026-12-02",
+ "sina": "Dernière cotation lue : 2026-12-03",
  "ec": "Dernière cotation lue : 2026-12-03"
 }
-bilan {'nouveaux': 9, 'revises': 1, 'provisoires': 2}
+bilan {'nouveaux': 0, 'revises': 0, 'provisoires': 7}
 wb_aluminium    71 pts  dernier=2026-11 3093.0
 wb_zinc         71 pts  dernier=2026-11 3735.0
 wb_etain        71 pts  dernier=2026-11 44151.0
 wb_brent        71 pts  dernier=2026-11 95.3
-wb_gaz          71 pts  dernier=2026-11 28.37
+wb_gaz          72 pts  dernier=2026-12 27.34 (provisoire)
 wb_charbon      71 pts  dernier=2026-11 146.4
-wb_mais         71 pts  dernier=2026-11 211.8
-wb_sucre        71 pts  dernier=2026-11 0.39
+wb_mais         72 pts  dernier=2026-12 217.1 (provisoire)
+wb_sucre        72 pts  dernier=2026-12 0.390468 (provisoire)
 wb_minerai      71 pts  dernier=2026-11 90.6
-ecb_usd         71 pts  dernier=2026-11 1.1063523809523812
-ecb_gbp         71 pts  dernier=2026-11 0.8353171428571431
+ecb_usd         72 pts  dernier=2026-12 1.086333 (provisoire)
+ecb_gbp         72 pts  dernier=2026-12 0.834427 (provisoire)
 es_papier       69 pts  dernier=2026-09 123.8
 es_ondule       69 pts  dernier=2026-09 121.0
 es_verre        69 pts  dernier=2026-09 126.2
@@ -56,24 +56,24 @@ COTATIONS DU JOUR (en euros)
 lme_al       2026-12-02      2,727.52 €/t
 lme_zn       2026-12-02      3,418.39 €/t
 lme_sn       2026-12-02     38,596.17 €/t
-cn_hrc       2026-12-02        391.28 €/t HT
+cn_hrc       2026-12-03        392.56 €/t HT
 minerai      2026-12-02         84.70 €/t
 brent        2026-12-01         90.11 €/baril
-ttf          2026-12-02         87.53 €/MWh
+ttf          2026-12-03         81.64 €/MWh
 elec_be      2026-12-03        472.79 €/MWh
-cn_pe        2026-12-02      1,073.12 €/t HT
-cn_pp        2026-12-02      1,139.58 €/t HT
-cn_styrene   2026-12-02      1,070.55 €/t HT
-cn_pet       2026-12-02        981.57 €/t HT
-cn_pate      2026-12-02        584.05 €/t HT
-cn_offset    2026-12-02        450.40 €/t HT
+cn_pe        2026-12-03      1,093.70 €/t HT
+cn_pp        2026-12-03      1,157.29 €/t HT
+cn_styrene   2026-12-03      1,073.33 €/t HT
+cn_pet       2026-12-03        983.48 €/t HT
+cn_pate      2026-12-03        572.26 €/t HT
+cn_offset    2026-12-03        450.98 €/t HT
 occ_uk       2026-11-15        131.69 €/t
-cn_verre     2026-12-02        107.21 €/t HT
-cn_soude     2026-12-02        123.49 €/t HT
-cn_amidon    2026-12-02        298.63 €/t HT
-mais         2026-12-02        162.82 €/t
-sucre        2026-12-02        367.98 €/t
-eurusd       2026-12-02          1.09 USD pour 1 €
+cn_verre     2026-12-03        108.76 €/t HT
+cn_soude     2026-12-03        124.10 €/t HT
+cn_amidon    2026-12-03        298.90 €/t HT
+mais         2026-12-03        168.81 €/t
+sucre        2026-12-03        370.39 €/t
+eurusd       2026-12-03          1.08 USD pour 1 €
 
 COURS ESTIMÉS DU JOUR
 papier          ok                  123.8 indice 2021 = 100 ±3.0% fiab=faible err=2.6% vs inchangé 2.6% 
@@ -82,7 +82,7 @@ carton          ok                 121.18 indice 2021 = 100 ±0.9% fiab=moyenne 
 carton_recycle  ok                 515.21 €/t ±6.5% fiab=moyenne err=5.1% vs inchangé 6.7% 
 cellulose       ok                 839.85 €/t ±6.4% fiab=faible err=4.9% vs inchangé 4.9% 
 fibre_bois      ok                 517.08 €/t ±5.4% fiab=moyenne err=3.3% vs inchangé 3.9% 
-bois            ok                 545.62 €/t ±2.5% fiab=moyenne err=1.7% vs inchangé 2.2% 
+bois            ok                 545.45 €/t ±2.5% fiab=moyenne err=1.7% vs inchangé 2.2% 
 bambou          ok                 802.15 €/t ±5.6% fiab=faible err=4.6% vs inchangé 4.6% 
 osier           ok                 672.88 €/t ±18.5% fiab=faible err=10.4% vs inchangé 10.4% 
 bagasse         ok                 320.46 €/t ±13.6% fiab=faible err=7.4% vs inchangé 7.4% 
