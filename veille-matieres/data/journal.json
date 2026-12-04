@@ -5,5 +5,33 @@
 "periode": "2026-10",
 "avant": 226.5,
 "apres": 220.3
+},
+{
+"date": "2026-12-04T22:39:57Z",
+"serie": "es_verre",
+"periode": "2026-08",
+"avant": 125.9,
+"apres": 125.8
+},
+{
+"date": "2026-12-04T22:39:57Z",
+"serie": "es_plastiques",
+"periode": "2026-07",
+"avant": 114.6,
+"apres": 114.7
+},
+{
+"date": "2026-12-04T22:39:57Z",
+"serie": "es_acier",
+"periode": "2026-08",
+"avant": 104.9,
+"apres": 105.0
+},
+{
+"date": "2026-12-04T22:39:57Z",
+"serie": "es_energie",
+"periode": "2026-09",
+"avant": 174.5,
+"apres": 174.7
 }
 ]
