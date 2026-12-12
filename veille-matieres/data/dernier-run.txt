@@ -3,24 +3,24 @@
  "ecb": "Taux de référence mensuels",
  "es": "Indices mensuels UE-27",
  "cx": "Valeurs unitaires d'importation mensuelles",
- "wm": "Dernière cotation lue : 2026-12-10",
+ "wm": "Dernière cotation lue : 2026-12-11",
  "fred": "Source indisponible : DCOILBRENTEU: The read operation timed out",
  "yf": "Dernière cotation lue : 2026-12-11",
  "ecbd": "Dernière cotation lue : 2026-12-11",
  "lr": "Dernière cotation lue : 2026-11",
  "sina": "Dernière cotation lue : 2026-12-11",
- "ec": "Dernière cotation lue : 2026-12-11"
+ "ec": "Dernière cotation lue : 2026-12-12"
 }
 bilan {'nouveaux': 0, 'revises': 0, 'provisoires': 11}
-wb_aluminium    72 pts  dernier=2026-12 2954.77 (provisoire)
-wb_zinc         72 pts  dernier=2026-12 3551.91 (provisoire)
-wb_etain        72 pts  dernier=2026-12 41611.9 (provisoire)
+wb_aluminium    72 pts  dernier=2026-12 2955.55 (provisoire)
+wb_zinc         72 pts  dernier=2026-12 3544.13 (provisoire)
+wb_etain        72 pts  dernier=2026-12 41558.29 (provisoire)
 wb_brent        71 pts  dernier=2026-11 95.3
-wb_gaz          72 pts  dernier=2026-12 25.75 (provisoire)
+wb_gaz          72 pts  dernier=2026-12 25.79 (provisoire)
 wb_charbon      71 pts  dernier=2026-11 146.4
-wb_mais         72 pts  dernier=2026-12 212.17 (provisoire)
-wb_sucre        72 pts  dernier=2026-12 0.382603 (provisoire)
-wb_minerai      72 pts  dernier=2026-12 90.77 (provisoire)
+wb_mais         72 pts  dernier=2026-12 211.26 (provisoire)
+wb_sucre        72 pts  dernier=2026-12 0.382699 (provisoire)
+wb_minerai      72 pts  dernier=2026-12 90.64 (provisoire)
 ecb_usd         72 pts  dernier=2026-12 1.085078 (provisoire)
 ecb_gbp         72 pts  dernier=2026-12 0.834682 (provisoire)
 es_papier       70 pts  dernier=2026-10 125.1
@@ -53,13 +53,13 @@ cx_hrc          69 pts  dernier=2026-09 666.24
 cx_ferblanc     69 pts  dernier=2026-09 1016.3
 
 COTATIONS DU JOUR (en euros)
-lme_al       2026-12-10      2,837.40 €/t
-lme_zn       2026-12-10      3,270.38 €/t
-lme_sn       2026-12-10     38,807.00 €/t
+lme_al       2026-12-11      2,749.54 €/t
+lme_zn       2026-12-11      3,230.13 €/t
+lme_sn       2026-12-11     38,262.48 €/t
 cn_hrc       2026-12-11        380.38 €/t HT
-minerai      2026-12-10         83.81 €/t
-ttf          2026-12-11         73.58 €/MWh
-elec_be      2026-12-11        182.00 €/MWh
+minerai      2026-12-11         83.54 €/t
+ttf          2026-12-11         74.67 €/MWh
+elec_be      2026-12-12        188.43 €/MWh
 cn_pe        2026-12-11      1,046.63 €/t HT
 cn_pp        2026-12-11      1,132.58 €/t HT
 cn_styrene   2026-12-11      1,055.45 €/t HT
@@ -70,8 +70,8 @@ occ_uk       2026-11-15        131.69 €/t
 cn_verre     2026-12-11        105.78 €/t HT
 cn_soude     2026-12-11        117.04 €/t HT
 cn_amidon    2026-12-11        291.75 €/t HT
-mais         2026-12-11        161.73 €/t
-sucre        2026-12-11        357.18 €/t
+mais         2026-12-11        155.45 €/t
+sucre        2026-12-11        358.00 €/t
 eurusd       2026-12-11          1.08 USD pour 1 €
 
 COURS ESTIMÉS DU JOUR
@@ -93,7 +93,7 @@ pebd            indisponible              €/t ±% fiab=- err=-% vs inchangé -
 pehd            indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 pla             ok                2038.49 €/t ±6.2% fiab=moyenne err=3.2% vs inchangé 3.8% 
 verre           ok                  125.3 indice 2021 = 100 ±0.6% fiab=faible err=0.4% vs inchangé 0.4% 
-aluminium       ok                 2837.4 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
-zinc            ok                3270.38 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
-acier           ok                 602.26 €/t ±7.4% fiab=faible err=4.6% vs inchangé 4.7% 
+aluminium       ok                2749.54 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
+zinc            ok                3230.13 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
+acier           ok                 602.24 €/t ±7.4% fiab=faible err=4.6% vs inchangé 4.7% 
 fer_blanc       ok                1000.96 €/t ±9.7% fiab=faible err=6.1% vs inchangé 6.1% 
