@@ -5,24 +5,24 @@
  "cx": "Valeurs unitaires d'importation mensuelles",
  "wm": "Dernière cotation lue : 2026-12-11",
  "fred": "Source indisponible : DCOILBRENTEU: The read operation timed out",
- "yf": "Dernière cotation lue : 2026-12-11",
- "ecbd": "Dernière cotation lue : 2026-12-11",
- "lr": "Dernière cotation lue : 2026-11",
- "sina": "Dernière cotation lue : 2026-12-11",
- "ec": "Dernière cotation lue : 2026-12-12"
+ "yf": "Dernière cotation lue : 2026-12-14",
+ "ecbd": "Dernière cotation lue : 2026-12-14",
+ "lr": "Source indisponible : OCC 1.05: aucune cotation",
+ "sina": "Dernière cotation lue : 2026-12-14",
+ "ec": "Dernière cotation lue : 2026-12-14"
 }
-bilan {'nouveaux': 0, 'revises': 0, 'provisoires': 11}
+bilan {'nouveaux': 0, 'revises': 0, 'provisoires': 9}
 wb_aluminium    72 pts  dernier=2026-12 2955.55 (provisoire)
 wb_zinc         72 pts  dernier=2026-12 3544.13 (provisoire)
 wb_etain        72 pts  dernier=2026-12 41558.29 (provisoire)
 wb_brent        71 pts  dernier=2026-11 95.3
-wb_gaz          72 pts  dernier=2026-12 25.79 (provisoire)
+wb_gaz          72 pts  dernier=2026-12 25.48 (provisoire)
 wb_charbon      71 pts  dernier=2026-11 146.4
-wb_mais         72 pts  dernier=2026-12 211.26 (provisoire)
-wb_sucre        72 pts  dernier=2026-12 0.382699 (provisoire)
+wb_mais         72 pts  dernier=2026-12 211.49 (provisoire)
+wb_sucre        72 pts  dernier=2026-12 0.382525 (provisoire)
 wb_minerai      72 pts  dernier=2026-12 90.64 (provisoire)
-ecb_usd         72 pts  dernier=2026-12 1.085078 (provisoire)
-ecb_gbp         72 pts  dernier=2026-12 0.834682 (provisoire)
+ecb_usd         72 pts  dernier=2026-12 1.08411 (provisoire)
+ecb_gbp         72 pts  dernier=2026-12 0.834752 (provisoire)
 es_papier       70 pts  dernier=2026-10 125.1
 es_ondule       70 pts  dernier=2026-10 121.8
 es_verre        70 pts  dernier=2026-10 125.3
@@ -31,7 +31,7 @@ es_acier        70 pts  dernier=2026-10 105.6
 es_energie      70 pts  dernier=2026-10 186.5
 cx_kraft        69 pts  dernier=2026-09 646.03
 cx_testliner    69 pts  dernier=2026-09 524.39
-cx_occ          71 pts  dernier=2026-11 166.36 (provisoire)
+cx_occ          69 pts  dernier=2026-09 151.63
 cx_nbsk         69 pts  dernier=2026-09 843.09
 cx_bek          69 pts  dernier=2026-09 545.97
 cx_fibre        69 pts  dernier=2026-09 502.84
@@ -56,29 +56,28 @@ COTATIONS DU JOUR (en euros)
 lme_al       2026-12-11      2,749.54 €/t
 lme_zn       2026-12-11      3,230.13 €/t
 lme_sn       2026-12-11     38,262.48 €/t
-cn_hrc       2026-12-11        380.38 €/t HT
+cn_hrc       2026-12-14        379.73 €/t HT
 minerai      2026-12-11         83.54 €/t
-ttf          2026-12-11         74.67 €/MWh
-elec_be      2026-12-12        188.43 €/MWh
-cn_pe        2026-12-11      1,046.63 €/t HT
-cn_pp        2026-12-11      1,132.58 €/t HT
-cn_styrene   2026-12-11      1,055.45 €/t HT
-cn_pet       2026-12-11        967.18 €/t HT
-cn_pate      2026-12-11        559.74 €/t HT
-cn_offset    2026-12-11        430.70 €/t HT
-occ_uk       2026-11-15        131.69 €/t
-cn_verre     2026-12-11        105.78 €/t HT
-cn_soude     2026-12-11        117.04 €/t HT
-cn_amidon    2026-12-11        291.75 €/t HT
-mais         2026-12-11        155.45 €/t
-sucre        2026-12-11        358.00 €/t
-eurusd       2026-12-11          1.08 USD pour 1 €
+ttf          2026-12-14         69.92 €/MWh
+elec_be      2026-12-14        192.10 €/MWh
+cn_pe        2026-12-14      1,028.51 €/t HT
+cn_pp        2026-12-14      1,108.19 €/t HT
+cn_styrene   2026-12-14      1,030.48 €/t HT
+cn_pet       2026-12-14        905.54 €/t HT
+cn_pate      2026-12-14        558.77 €/t HT
+cn_offset    2026-12-14        436.05 €/t HT
+cn_verre     2026-12-14        104.52 €/t HT
+cn_soude     2026-12-14        117.56 €/t HT
+cn_amidon    2026-12-14        295.62 €/t HT
+mais         2026-12-14        163.18 €/t
+sucre        2026-12-14        364.09 €/t
+eurusd       2026-12-14          1.08 USD pour 1 €
 
 COURS ESTIMÉS DU JOUR
 papier          ok                  125.1 indice 2021 = 100 ±2.5% fiab=faible err=1.8% vs inchangé 1.8% 
-kraft           ok                 623.39 €/t ±4.1% fiab=faible err=2.6% vs inchangé 2.6% 
-carton          ok                 121.94 indice 2021 = 100 ±1.0% fiab=moyenne err=0.6% vs inchangé 0.7% 
-carton_recycle  ok                 515.21 €/t ±6.5% fiab=moyenne err=5.1% vs inchangé 6.7% 
+kraft           indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : occ_uk
+carton          indisponible              indice 2021 = 100 ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : occ_uk
+carton_recycle  indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : occ_uk
 cellulose       indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 fibre_bois      ok                 517.07 €/t ±5.4% fiab=moyenne err=3.3% vs inchangé 3.9% 
 bois            indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
