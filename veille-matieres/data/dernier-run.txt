@@ -16,11 +16,11 @@ wb_aluminium    72 pts  dernier=2026-12 2946.82 (provisoire)
 wb_zinc         72 pts  dernier=2026-12 3517.63 (provisoire)
 wb_etain        72 pts  dernier=2026-12 41339.88 (provisoire)
 wb_brent        71 pts  dernier=2026-11 95.3
-wb_gaz          72 pts  dernier=2026-12 25.27 (provisoire)
+wb_gaz          72 pts  dernier=2026-12 25.29 (provisoire)
 wb_charbon      71 pts  dernier=2026-11 146.4
-wb_mais         72 pts  dernier=2026-12 210.63 (provisoire)
-wb_sucre        72 pts  dernier=2026-12 0.381778 (provisoire)
-wb_minerai      72 pts  dernier=2026-12 90.47 (provisoire)
+wb_mais         72 pts  dernier=2026-12 210.81 (provisoire)
+wb_sucre        72 pts  dernier=2026-12 0.381797 (provisoire)
+wb_minerai      72 pts  dernier=2026-12 90.34 (provisoire)
 ecb_usd         72 pts  dernier=2026-12 1.083127 (provisoire)
 ecb_gbp         72 pts  dernier=2026-12 0.834943 (provisoire)
 es_papier       70 pts  dernier=2026-10 125.1
@@ -57,8 +57,8 @@ lme_al       2026-12-15      2,580.83 €/t
 lme_zn       2026-12-15      3,168.73 €/t
 lme_sn       2026-12-15     37,501.16 €/t
 cn_hrc       2026-12-15        380.96 €/t HT
-minerai      2026-12-14         83.42 €/t
-ttf          2026-12-15         71.03 €/MWh
+minerai      2026-12-15         83.70 €/t
+ttf          2026-12-15         71.68 €/MWh
 elec_be      2026-12-16        153.56 €/MWh
 cn_pe        2026-12-15      1,050.56 €/t HT
 cn_pp        2026-12-15      1,135.98 €/t HT
@@ -69,8 +69,8 @@ cn_offset    2026-12-15        431.30 €/t HT
 cn_verre     2026-12-15        105.12 €/t HT
 cn_soude     2026-12-15        121.12 €/t HT
 cn_amidon    2026-12-15        295.29 €/t HT
-mais         2026-12-16        162.21 €/t
-sucre        2026-12-15        358.23 €/t
+mais         2026-12-16        162.31 €/t
+sucre        2026-12-15        358.43 €/t
 eurusd       2026-12-15          1.07 USD pour 1 €
 
 COURS ESTIMÉS DU JOUR
