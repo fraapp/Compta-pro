@@ -33,5 +33,901 @@
 "periode": "2026-09",
 "avant": 174.5,
 "apres": 174.7
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_testliner",
+"periode": "2025-12",
+"avant": 434.49,
+"apres": 434.38
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_occ",
+"periode": "2025-03",
+"avant": 151.28,
+"apres": 151.27
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_occ",
+"periode": "2025-09",
+"avant": 154.77,
+"apres": 154.75
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_occ",
+"periode": "2025-10",
+"avant": 144.19,
+"apres": 144.17
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_occ",
+"periode": "2025-12",
+"avant": 133.35,
+"apres": 133.32
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_occ",
+"periode": "2026-07",
+"avant": 147.03,
+"apres": 147.21
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_occ",
+"periode": "2026-08",
+"avant": 152.35,
+"apres": 152.42
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_occ",
+"periode": "2026-09",
+"avant": 151.63,
+"apres": 152.29
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_nbsk",
+"periode": "2025-02",
+"avant": 943.33,
+"apres": 943.37
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_nbsk",
+"periode": "2025-09",
+"avant": 865.07,
+"apres": 865.08
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_nbsk",
+"periode": "2026-08",
+"avant": 845.63,
+"apres": 845.56
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_nbsk",
+"periode": "2026-09",
+"avant": 843.09,
+"apres": 843.14
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bek",
+"periode": "2026-07",
+"avant": 560.05,
+"apres": 560.03
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bek",
+"periode": "2026-08",
+"avant": 567.45,
+"apres": 567.17
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bek",
+"periode": "2026-09",
+"avant": 545.97,
+"apres": 545.88
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2024-10",
+"avant": 464.81,
+"apres": 464.91
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2025-04",
+"avant": 489.51,
+"apres": 489.52
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2025-05",
+"avant": 516.44,
+"apres": 516.45
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2025-06",
+"avant": 513.86,
+"apres": 513.87
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2025-07",
+"avant": 495.83,
+"apres": 495.85
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2025-08",
+"avant": 527.07,
+"apres": 527.09
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2025-09",
+"avant": 516.62,
+"apres": 516.63
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2025-10",
+"avant": 499.06,
+"apres": 499.08
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2025-11",
+"avant": 508.08,
+"apres": 508.11
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2025-12",
+"avant": 491.06,
+"apres": 488.75
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2026-02",
+"avant": 515.39,
+"apres": 515.32
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2026-03",
+"avant": 519.72,
+"apres": 519.95
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2026-07",
+"avant": 534.18,
+"apres": 533.99
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bois",
+"periode": "2026-08",
+"avant": 568.42,
+"apres": 569.33
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_calcin",
+"periode": "2025-04",
+"avant": 74.35,
+"apres": 73.76
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pet",
+"periode": "2025-01",
+"avant": 1021.42,
+"apres": 1021.41
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pet",
+"periode": "2025-03",
+"avant": 1064.24,
+"apres": 1064.27
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pet",
+"periode": "2025-08",
+"avant": 932.57,
+"apres": 932.56
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pet",
+"periode": "2025-09",
+"avant": 925.65,
+"apres": 925.41
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pet",
+"periode": "2025-11",
+"avant": 899.76,
+"apres": 899.71
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pet",
+"periode": "2025-12",
+"avant": 866.55,
+"apres": 865.99
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pet",
+"periode": "2026-06",
+"avant": 1137.32,
+"apres": 1137.29
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pet",
+"periode": "2026-07",
+"avant": 1154.73,
+"apres": 1155.05
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pet",
+"periode": "2026-08",
+"avant": 1157.07,
+"apres": 1156.73
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pet",
+"periode": "2026-09",
+"avant": 1138.44,
+"apres": 1136.0
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pp",
+"periode": "2024-01",
+"avant": 1083.8,
+"apres": 1084.32
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pp",
+"periode": "2025-02",
+"avant": 1180.51,
+"apres": 1179.86
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pp",
+"periode": "2025-04",
+"avant": 1192.4,
+"apres": 1192.06
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pp",
+"periode": "2025-05",
+"avant": 1129.74,
+"apres": 1129.88
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pp",
+"periode": "2025-06",
+"avant": 1148.33,
+"apres": 1147.82
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pp",
+"periode": "2025-08",
+"avant": 1052.3,
+"apres": 1051.89
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pp",
+"periode": "2025-11",
+"avant": 1021.55,
+"apres": 1021.59
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pp",
+"periode": "2026-03",
+"avant": 976.93,
+"apres": 976.94
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pp",
+"periode": "2026-05",
+"avant": 1290.53,
+"apres": 1290.52
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pp",
+"periode": "2026-07",
+"avant": 1430.98,
+"apres": 1431.05
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pp",
+"periode": "2026-08",
+"avant": 1419.67,
+"apres": 1419.85
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pp",
+"periode": "2026-09",
+"avant": 1359.38,
+"apres": 1358.87
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_ps",
+"periode": "2025-01",
+"avant": 1472.01,
+"apres": 1472.05
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_ps",
+"periode": "2025-02",
+"avant": 1457.96,
+"apres": 1456.78
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_ps",
+"periode": "2025-03",
+"avant": 1587.5,
+"apres": 1588.02
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_ps",
+"periode": "2025-04",
+"avant": 1354.41,
+"apres": 1352.91
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_ps",
+"periode": "2025-10",
+"avant": 1144.36,
+"apres": 1143.96
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_ps",
+"periode": "2026-03",
+"avant": 1130.26,
+"apres": 1130.2
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_ps",
+"periode": "2026-07",
+"avant": 1521.6,
+"apres": 1521.59
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_ps",
+"periode": "2026-08",
+"avant": 1491.58,
+"apres": 1492.88
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_ps",
+"periode": "2026-09",
+"avant": 1432.15,
+"apres": 1430.67
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pebd",
+"periode": "2025-01",
+"avant": 1157.41,
+"apres": 1157.65
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pebd",
+"periode": "2025-02",
+"avant": 1202.02,
+"apres": 1202.11
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pebd",
+"periode": "2025-03",
+"avant": 1243.41,
+"apres": 1243.76
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pebd",
+"periode": "2025-11",
+"avant": 1059.05,
+"apres": 1059.07
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pebd",
+"periode": "2026-02",
+"avant": 1042.46,
+"apres": 1042.53
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pebd",
+"periode": "2026-03",
+"avant": 1077.54,
+"apres": 1077.3
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pebd",
+"periode": "2026-05",
+"avant": 1495.55,
+"apres": 1496.39
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pebd",
+"periode": "2026-07",
+"avant": 1493.36,
+"apres": 1491.74
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pebd",
+"periode": "2026-08",
+"avant": 1445.49,
+"apres": 1445.31
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pebd",
+"periode": "2026-09",
+"avant": 1370.09,
+"apres": 1364.31
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pehd",
+"periode": "2025-01",
+"avant": 1052.52,
+"apres": 1052.41
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pehd",
+"periode": "2025-02",
+"avant": 1049.21,
+"apres": 1049.11
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pehd",
+"periode": "2025-03",
+"avant": 1054.48,
+"apres": 1054.39
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pehd",
+"periode": "2025-06",
+"avant": 1040.27,
+"apres": 1040.33
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pehd",
+"periode": "2025-07",
+"avant": 1002.8,
+"apres": 1002.76
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pehd",
+"periode": "2025-09",
+"avant": 982.44,
+"apres": 982.34
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pehd",
+"periode": "2025-11",
+"avant": 932.16,
+"apres": 932.07
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pehd",
+"periode": "2026-07",
+"avant": 1310.45,
+"apres": 1310.43
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pehd",
+"periode": "2026-08",
+"avant": 1254.93,
+"apres": 1255.13
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pehd",
+"periode": "2026-09",
+"avant": 1161.16,
+"apres": 1166.23
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pla",
+"periode": "2025-01",
+"avant": 2576.5,
+"apres": 2576.53
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pla",
+"periode": "2025-05",
+"avant": 2412.59,
+"apres": 2412.36
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pla",
+"periode": "2025-10",
+"avant": 2143.82,
+"apres": 2143.78
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_pla",
+"periode": "2026-08",
+"avant": 2015.07,
+"apres": 2015.06
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_amidon",
+"periode": "2025-01",
+"avant": 538.25,
+"apres": 538.54
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_amidon",
+"periode": "2025-02",
+"avant": 504.94,
+"apres": 504.31
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_amidon",
+"periode": "2025-03",
+"avant": 506.98,
+"apres": 509.07
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_amidon",
+"periode": "2025-08",
+"avant": 580.69,
+"apres": 580.25
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_amidon",
+"periode": "2026-02",
+"avant": 515.78,
+"apres": 515.76
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_amidon",
+"periode": "2026-03",
+"avant": 516.85,
+"apres": 517.22
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_amidon",
+"periode": "2026-07",
+"avant": 679.6,
+"apres": 679.58
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_amidon",
+"periode": "2026-08",
+"avant": 495.47,
+"apres": 495.7
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_amidon",
+"periode": "2026-09",
+"avant": 577.81,
+"apres": 577.28
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bagasse",
+"periode": "2024-03",
+"avant": 322.46,
+"apres": 310.75
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bagasse",
+"periode": "2024-06",
+"avant": 220.9,
+"apres": 218.26
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bagasse",
+"periode": "2026-02",
+"avant": 318.0,
+"apres": 317.22
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bagasse",
+"periode": "2026-03",
+"avant": 296.36,
+"apres": 294.39
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bagasse",
+"periode": "2026-08",
+"avant": 293.13,
+"apres": 294.83
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bambou",
+"periode": "2025-01",
+"avant": 975.73,
+"apres": 975.6
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bambou",
+"periode": "2025-02",
+"avant": 986.31,
+"apres": 985.33
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bambou",
+"periode": "2025-11",
+"avant": 726.26,
+"apres": 727.05
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bambou",
+"periode": "2026-02",
+"avant": 761.01,
+"apres": 761.59
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_bambou",
+"periode": "2026-09",
+"avant": 857.12,
+"apres": 855.32
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_osier",
+"periode": "2024-03",
+"avant": 783.95,
+"apres": 782.53
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_osier",
+"periode": "2025-01",
+"avant": 756.38,
+"apres": 756.43
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_osier",
+"periode": "2025-02",
+"avant": 671.64,
+"apres": 669.79
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_osier",
+"periode": "2025-03",
+"avant": 612.94,
+"apres": 613.0
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_osier",
+"periode": "2026-05",
+"avant": 587.71,
+"apres": 587.66
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_osier",
+"periode": "2026-07",
+"avant": 614.51,
+"apres": 614.56
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_osier",
+"periode": "2026-08",
+"avant": 696.32,
+"apres": 696.07
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_osier",
+"periode": "2026-09",
+"avant": 737.32,
+"apres": 739.7
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_alu",
+"periode": "2024-04",
+"avant": 2357.56,
+"apres": 2357.64
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_alu",
+"periode": "2024-05",
+"avant": 2414.63,
+"apres": 2414.78
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_alu",
+"periode": "2024-08",
+"avant": 2541.75,
+"apres": 2542.27
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_alu",
+"periode": "2024-09",
+"avant": 2466.7,
+"apres": 2468.14
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_alu",
+"periode": "2024-10",
+"avant": 2510.96,
+"apres": 2511.63
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_alu",
+"periode": "2025-03",
+"avant": 2771.47,
+"apres": 2771.48
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_zinc",
+"periode": "2026-02",
+"avant": 2945.01,
+"apres": 2945.37
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_zinc",
+"periode": "2026-03",
+"avant": 3048.16,
+"apres": 3048.46
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_zinc",
+"periode": "2026-08",
+"avant": 3543.56,
+"apres": 3543.54
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_hrc",
+"periode": "2026-01",
+"avant": 519.91,
+"apres": 520.02
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_hrc",
+"periode": "2026-02",
+"avant": 519.43,
+"apres": 519.5
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_hrc",
+"periode": "2026-03",
+"avant": 510.35,
+"apres": 510.4
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_hrc",
+"periode": "2026-08",
+"avant": 630.12,
+"apres": 630.13
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_ferblanc",
+"periode": "2024-10",
+"avant": 1043.67,
+"apres": 1043.73
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_ferblanc",
+"periode": "2026-06",
+"avant": 933.26,
+"apres": 933.39
+},
+{
+"date": "2026-12-16T22:49:03Z",
+"serie": "cx_ferblanc",
+"periode": "2026-09",
+"avant": 1016.3,
+"apres": 1018.57
 }
 ]
