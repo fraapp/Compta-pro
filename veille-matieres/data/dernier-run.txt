@@ -3,26 +3,26 @@
  "ecb": "Taux de référence mensuels",
  "es": "Indices mensuels UE-27",
  "cx": "Valeurs unitaires d'importation mensuelles",
- "wm": "Dernière cotation lue : 2026-12-14",
+ "wm": "Dernière cotation lue : 2026-12-15",
  "fred": "Source indisponible : DCOILBRENTEU: The read operation timed out",
- "yf": "Dernière cotation lue : 2026-12-15",
- "ecbd": "Dernière cotation lue : 2026-12-14",
+ "yf": "Dernière cotation lue : 2026-12-16",
+ "ecbd": "Dernière cotation lue : 2026-12-15",
  "lr": "Source indisponible : OCC 1.05: aucune cotation",
  "sina": "Dernière cotation lue : 2026-12-15",
- "ec": "Dernière cotation lue : 2026-12-15"
+ "ec": "Dernière cotation lue : 2026-12-16"
 }
 bilan {'nouveaux': 0, 'revises': 0, 'provisoires': 9}
-wb_aluminium    72 pts  dernier=2026-12 2965.73 (provisoire)
-wb_zinc         72 pts  dernier=2026-12 3530.58 (provisoire)
-wb_etain        72 pts  dernier=2026-12 41475.17 (provisoire)
+wb_aluminium    72 pts  dernier=2026-12 2946.82 (provisoire)
+wb_zinc         72 pts  dernier=2026-12 3517.63 (provisoire)
+wb_etain        72 pts  dernier=2026-12 41339.88 (provisoire)
 wb_brent        71 pts  dernier=2026-11 95.3
-wb_gaz          72 pts  dernier=2026-12 25.28 (provisoire)
+wb_gaz          72 pts  dernier=2026-12 25.27 (provisoire)
 wb_charbon      71 pts  dernier=2026-11 146.4
-wb_mais         72 pts  dernier=2026-12 210.76 (provisoire)
-wb_sucre        72 pts  dernier=2026-12 0.381953 (provisoire)
+wb_mais         72 pts  dernier=2026-12 210.63 (provisoire)
+wb_sucre        72 pts  dernier=2026-12 0.381778 (provisoire)
 wb_minerai      72 pts  dernier=2026-12 90.47 (provisoire)
-ecb_usd         72 pts  dernier=2026-12 1.08411 (provisoire)
-ecb_gbp         72 pts  dernier=2026-12 0.834752 (provisoire)
+ecb_usd         72 pts  dernier=2026-12 1.083127 (provisoire)
+ecb_gbp         72 pts  dernier=2026-12 0.834943 (provisoire)
 es_papier       70 pts  dernier=2026-10 125.1
 es_ondule       70 pts  dernier=2026-10 121.8
 es_verre        70 pts  dernier=2026-10 125.3
@@ -53,25 +53,25 @@ cx_hrc          69 pts  dernier=2026-09 666.24
 cx_ferblanc     69 pts  dernier=2026-09 1016.3
 
 COTATIONS DU JOUR (en euros)
-lme_al       2026-12-14      2,855.68 €/t
-lme_zn       2026-12-14      3,181.61 €/t
-lme_sn       2026-12-14     38,120.70 €/t
-cn_hrc       2026-12-15        380.59 €/t HT
+lme_al       2026-12-15      2,580.83 €/t
+lme_zn       2026-12-15      3,168.73 €/t
+lme_sn       2026-12-15     37,501.16 €/t
+cn_hrc       2026-12-15        380.96 €/t HT
 minerai      2026-12-14         83.42 €/t
-ttf          2026-12-15         71.31 €/MWh
-elec_be      2026-12-15        169.01 €/MWh
-cn_pe        2026-12-15      1,049.54 €/t HT
-cn_pp        2026-12-15      1,134.88 €/t HT
-cn_styrene   2026-12-15      1,044.86 €/t HT
-cn_pet       2026-12-15        909.48 €/t HT
-cn_pate      2026-12-15        560.00 €/t HT
-cn_offset    2026-12-15        430.88 €/t HT
-cn_verre     2026-12-15        105.02 €/t HT
-cn_soude     2026-12-15        121.00 €/t HT
-cn_amidon    2026-12-15        295.00 €/t HT
-mais         2026-12-15        163.00 €/t
-sucre        2026-12-15        359.37 €/t
-eurusd       2026-12-14          1.08 USD pour 1 €
+ttf          2026-12-15         71.03 €/MWh
+elec_be      2026-12-16        153.56 €/MWh
+cn_pe        2026-12-15      1,050.56 €/t HT
+cn_pp        2026-12-15      1,135.98 €/t HT
+cn_styrene   2026-12-15      1,045.88 €/t HT
+cn_pet       2026-12-15        910.36 €/t HT
+cn_pate      2026-12-15        560.54 €/t HT
+cn_offset    2026-12-15        431.30 €/t HT
+cn_verre     2026-12-15        105.12 €/t HT
+cn_soude     2026-12-15        121.12 €/t HT
+cn_amidon    2026-12-15        295.29 €/t HT
+mais         2026-12-16        162.21 €/t
+sucre        2026-12-15        358.23 €/t
+eurusd       2026-12-15          1.07 USD pour 1 €
 
 COURS ESTIMÉS DU JOUR
 papier          ok                  125.1 indice 2021 = 100 ±2.5% fiab=faible err=1.8% vs inchangé 1.8% 
@@ -92,7 +92,7 @@ pebd            indisponible              €/t ±% fiab=- err=-% vs inchangé -
 pehd            indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 pla             ok                2038.49 €/t ±6.2% fiab=moyenne err=3.2% vs inchangé 3.8% 
 verre           ok                  125.3 indice 2021 = 100 ±0.6% fiab=faible err=0.4% vs inchangé 0.4% 
-aluminium       ok                2855.68 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
-zinc            ok                3181.61 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
+aluminium       ok                2580.83 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
+zinc            ok                3168.73 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
 acier           ok                 602.23 €/t ±7.4% fiab=faible err=4.6% vs inchangé 4.7% 
 fer_blanc       ok                1000.96 €/t ±9.7% fiab=faible err=6.1% vs inchangé 6.1% 
