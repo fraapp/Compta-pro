@@ -1,26 +1,26 @@
 {
  "wb": "Fichier publié le 2 décembre 2026",
- "ecb": "Source indisponible : échec après plusieurs essais",
+ "ecb": "Taux de référence mensuels",
  "es": "Indices mensuels UE-27",
- "cx": "Valeurs unitaires d'importation mensuelles",
- "wm": "Dernière cotation lue : 2026-12-16",
+ "cx": "39012090: HTTP 500 { \"error\": [{\"status\": 500,\"id\": SERVER,\"label\": \"EJB Exception: \"}]}; 72101220: HTTP 500 { \"error\": [{\"status\": 500,\"id\": SERVER,\"label\": \"EJB Exception: \"}]}",
+ "wm": "Dernière cotation lue : 2026-12-17",
  "fred": "Source indisponible : DCOILBRENTEU: The read operation timed out",
- "yf": "Dernière cotation lue : 2026-12-17",
+ "yf": "Dernière cotation lue : 2026-12-18",
  "ecbd": "Dernière cotation lue : 2026-12-17",
  "lr": "Source indisponible : OCC 1.05: aucune cotation",
- "sina": "Dernière cotation lue : 2026-12-17",
- "ec": "Source indisponible : BE: aucune donnée"
+ "sina": "Dernière cotation lue : 2026-12-18",
+ "ec": "Dernière cotation lue : 2026-12-18"
 }
 bilan {'nouveaux': 0, 'revises': 0, 'provisoires': 9}
-wb_aluminium    72 pts  dernier=2026-12 2943.92 (provisoire)
-wb_zinc         72 pts  dernier=2026-12 3509.34 (provisoire)
-wb_etain        72 pts  dernier=2026-12 41256.53 (provisoire)
+wb_aluminium    72 pts  dernier=2026-12 2937.45 (provisoire)
+wb_zinc         72 pts  dernier=2026-12 3511.06 (provisoire)
+wb_etain        72 pts  dernier=2026-12 41238.35 (provisoire)
 wb_brent        71 pts  dernier=2026-11 95.3
-wb_gaz          72 pts  dernier=2026-12 24.8 (provisoire)
+wb_gaz          72 pts  dernier=2026-12 24.67 (provisoire)
 wb_charbon      71 pts  dernier=2026-11 146.4
-wb_mais         72 pts  dernier=2026-12 210.67 (provisoire)
-wb_sucre        72 pts  dernier=2026-12 0.381487 (provisoire)
-wb_minerai      72 pts  dernier=2026-12 90.21 (provisoire)
+wb_mais         72 pts  dernier=2026-12 210.79 (provisoire)
+wb_sucre        72 pts  dernier=2026-12 0.381311 (provisoire)
+wb_minerai      72 pts  dernier=2026-12 90.11 (provisoire)
 ecb_usd         72 pts  dernier=2026-12 1.081223 (provisoire)
 ecb_gbp         72 pts  dernier=2026-12 0.835515 (provisoire)
 es_papier       70 pts  dernier=2026-10 125.1
@@ -53,45 +53,46 @@ cx_hrc          70 pts  dernier=2026-10 586.88
 cx_ferblanc     70 pts  dernier=2026-10 988.23
 
 COTATIONS DU JOUR (en euros)
-lme_al       2026-12-16      2,732.62 €/t
-lme_zn       2026-12-16      3,205.34 €/t
-lme_sn       2026-12-16     37,934.42 €/t
-cn_hrc       2026-12-17        385.68 €/t HT
-minerai      2026-12-16         83.66 €/t
-ttf          2026-12-17         69.30 €/MWh
-cn_pe        2026-12-17        999.33 €/t HT
-cn_pp        2026-12-17      1,050.71 €/t HT
-cn_styrene   2026-12-17      1,091.75 €/t HT
-cn_pet       2026-12-17        964.09 €/t HT
-cn_pate      2026-12-17        565.84 €/t HT
-cn_offset    2026-12-17        435.71 €/t HT
-cn_verre     2026-12-17        108.68 €/t HT
-cn_soude     2026-12-17        122.24 €/t HT
-cn_amidon    2026-12-17        295.86 €/t HT
-mais         2026-12-17        162.09 €/t
-sucre        2026-12-17        367.61 €/t
+lme_al       2026-12-17      2,681.82 €/t
+lme_zn       2026-12-17      3,309.68 €/t
+lme_sn       2026-12-17     38,549.16 €/t
+cn_hrc       2026-12-18        383.59 €/t HT
+minerai      2026-12-17         83.67 €/t
+ttf          2026-12-18         70.36 €/MWh
+elec_be      2026-12-18        162.86 €/MWh
+cn_pe        2026-12-18      1,000.32 €/t HT
+cn_pp        2026-12-18      1,047.39 €/t HT
+cn_styrene   2026-12-18      1,095.69 €/t HT
+cn_pet       2026-12-18        963.10 €/t HT
+cn_pate      2026-12-18        562.88 €/t HT
+cn_offset    2026-12-18        437.44 €/t HT
+cn_verre     2026-12-18        108.31 €/t HT
+cn_soude     2026-12-18        124.33 €/t HT
+cn_amidon    2026-12-18        293.88 €/t HT
+mais         2026-12-18        162.64 €/t
+sucre        2026-12-18        365.76 €/t
 eurusd       2026-12-17          1.07 USD pour 1 €
 
 COURS ESTIMÉS DU JOUR
-papier          indisponible              indice 2021 = 100 ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : elec_be
-kraft           indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : occ_uk, elec_be
-carton          indisponible              indice 2021 = 100 ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : occ_uk, elec_be
-carton_recycle  indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : occ_uk, elec_be
+papier          ok                  125.1 indice 2021 = 100 ±2.5% fiab=faible err=1.8% vs inchangé 1.8% 
+kraft           indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : occ_uk
+carton          indisponible              indice 2021 = 100 ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : occ_uk
+carton_recycle  indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : occ_uk
 cellulose       indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
-fibre_bois      indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : elec_be
+fibre_bois      ok                  491.1 €/t ±5.2% fiab=faible err=3.1% vs inchangé 3.1% 
 bois            indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 bambou          indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 osier           indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 bagasse         indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
-amidon          ok                  545.6 €/t ±6.3% fiab=moyenne err=2.9% vs inchangé 3.4% 
+amidon          ok                 545.58 €/t ±6.3% fiab=moyenne err=2.9% vs inchangé 3.4% 
 pet             indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 pp              indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 ps              indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 pebd            indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 pehd            indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 pla             ok                 2204.2 €/t ±5.3% fiab=faible err=3.1% vs inchangé 3.3% 
-verre           indisponible              indice 2021 = 100 ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : elec_be
-aluminium       ok                2732.62 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
-zinc            ok                3205.34 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
-acier           indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : elec_be
+verre           ok                  125.3 indice 2021 = 100 ±0.6% fiab=faible err=0.4% vs inchangé 0.4% 
+aluminium       ok                2681.82 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
+zinc            ok                3309.68 €/t ±0.0% fiab=directe err=-% vs inchangé -% 
+acier           ok                  608.7 €/t ±6.3% fiab=faible err=3.5% vs inchangé 3.5% 
 fer_blanc       ok                1006.28 €/t ±5.9% fiab=faible err=4.8% vs inchangé 4.8% 
