@@ -6,8 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Temps de travail">
 <meta name="theme-color" content="#0b0b0b">
+<meta name="version" content="1.1.0">
 <title>Temps de travail effectif</title>
-<meta name="claude:search" content="Chronomètre de temps de travail effectif par activité : on lance un chrono sur une activité, on met en pause, on reprend, et seul le temps réellement travaillé est compté. Rapports par jour, semaine, mois ou année avec barres par activité, journal des sessions modifiable et export CSV. Style horaire suisse en blanc, noir et rouge, comme une pointeuse ou un timesheet.">
+<meta name="claude:search" content="Chronomètre de temps de travail effectif par activité, avec sauvegarde et restauration des données : on lance un chrono sur une activité, on met en pause, on reprend, et seul le temps réellement travaillé est compté. Rapports par jour, semaine, mois ou année avec barres par activité, journal des sessions modifiable et export CSV. Style horaire suisse en blanc, noir et rouge, comme une pointeuse ou un timesheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -142,6 +143,23 @@ dialog label{display:grid;gap:4px;font-weight:600;font-size:15px}
 #toast[hidden]{display:none}
 #toast button{border-color:var(--bg);background:transparent;color:var(--bg);min-height:36px;padding:4px 12px}
 .foot{color:var(--grey);font-size:14px;border-top:2px solid var(--line)}
+.save{border-top:8px solid var(--ink)}
+.ver{font-size:15px;color:var(--grey)}.ver b{color:var(--ink)}
+.saves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{border:2px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:20px}
+.card p{margin:0;color:var(--grey);font-size:15px}
+.card .act{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card .last{font-size:14px;color:var(--grey)}
+.card .late{color:var(--red);font-weight:700}
+.file{position:relative;display:inline-flex}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.file span{border:2px solid var(--ink);min-height:44px;padding:8px 16px;font-weight:700;display:inline-flex;align-items:center}
+.file:focus-within span{outline:3px solid var(--red);outline-offset:2px}
+details.hist{margin-top:18px;font-size:15px}
+details.hist summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details.hist li{margin-bottom:6px}
+.rsum{background:var(--soft);padding:12px;display:grid;gap:4px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--grey)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -241,6 +259,41 @@ dialog label{display:grid;gap:4px;font-weight:600;font-size:15px}
 </div>
 </section>
 
+<section class="band save" id="sauvegarde">
+<div class="wrap">
+  <div class="jh"><h2>Sauvegarde</h2><span class="ver">Version <b id="ver"></b></span></div>
+  <div class="saves">
+    <div class="card">
+      <h3>Mes données</h3>
+      <p>Toutes vos sessions dans un fichier, avec la date et le numéro de version. Gardez-le dans Fichiers, iCloud Drive ou envoyez-le-vous par mail.</p>
+      <div class="act"><button class="pri" id="b-bk">Sauvegarder mes données</button><span class="last" id="bk-last">Dernière sauvegarde : jamais</span></div>
+    </div>
+    <div class="card">
+      <h3>Restaurer</h3>
+      <p>Reprend un fichier de sauvegarde, par exemple sur un nouveau téléphone. Rien n'est effacé : seules les sessions absentes ou différentes sont ajoutées.</p>
+      <div class="act"><label class="file"><input type="file" id="f-restore" accept=".json,application/json" aria-label="Choisir un fichier de sauvegarde"><span>Choisir un fichier…</span></label></div>
+    </div>
+    <div class="card">
+      <h3>Le programme</h3>
+      <p>Une copie de l'application elle-même, avec son numéro de version. Ouverte dans un navigateur, elle fonctionne aussi sans internet.</p>
+      <div class="act"><button id="b-prog">Télécharger le programme</button></div>
+    </div>
+  </div>
+  <details class="hist"><summary>Historique des versions</summary><ul id="hist"></ul></details>
+</div>
+</section>
+
+<dialog id="rdlg">
+  <form id="rfrm" method="dialog">
+    <h2 style="font-size:28px">Restaurer une sauvegarde</h2>
+    <div class="rsum" id="rsum"></div>
+    <div class="dact">
+      <button type="button" id="r-cancel">Annuler</button>
+      <button type="submit" class="pri" id="r-ok">Restaurer</button>
+    </div>
+  </form>
+</dialog>
+
 <footer class="band foot"><div class="wrap" id="foot-note">Le journal suit la période choisie dans le bilan. Touchez une ligne pour corriger un horaire, ajouter une pause oubliée ou supprimer la session.</div></footer>
 
 <dialog id="dlg">
@@ -296,6 +349,11 @@ const sod=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
 const parseLocal=(date,time)=>{const[y,m,d]=date.split('-').map(Number);const[h,mi]=(time||'00:00').split(':').map(Number);return new Date(y,m-1,d,h,mi).getTime()};
 const fr=(o)=>new Intl.DateTimeFormat('fr-FR',o);
 const uid=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const VERSION='1.1.0';
+const HIST=[
+  ['1.1.0','20 décembre 2026','Sauvegarde et restauration des données, copie du programme, numéro de version.'],
+  ['1.0.0','20 décembre 2026','Première version : chrono par activité sans les pauses, bilans, journal, export CSV.']
+];
 
 /* ---------- state & storage ---------- */
 const S={sessions:new Map(),run:null,ready:false,mode:null};
@@ -580,16 +638,76 @@ function summary(){
     ...ACTS.filter(x=>!x.g).map(x=>`• ${x.name} : ${fmt(per[x.id]||0)}`),
     `• ${GROUP.comm.name} : ${fmt(comm)}`,...ACTS.filter(x=>x.g).map(x=>`   – ${x.name} : ${fmt(per[x.id]||0)}`)].join('\n');
 }
-$('b-csv').onclick=async()=>{
-  const[a,b]=range();const name='temps-effectif_'+dkey(a)+'_'+dkey(b-1)+'.csv';
-  if(!window.claude?.use){const u=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));const l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return}
-  try{const d=await window.claude?.use?.('downloads');if(d){await d.save({filename:name,data:new Blob([csv()],{type:'text/csv'})});return}}catch(e){if(e?.code)return toast('Export annulé.')}
-  try{await navigator.clipboard.writeText(csv());toast('Téléchargement indisponible ici : CSV copié, collez-le dans un tableur.')}catch{toast('Export impossible dans cette vue.')}
+async function saveFile(name,text,type){
+  const blob=new Blob([text],{type});
+  if(!window.claude?.use){const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return true}
+  try{const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data:blob});return true}}catch(e){if(e?.code){toast('Enregistrement annulé.');return false}}
+  try{await navigator.clipboard.writeText(text);toast('Téléchargement indisponible ici : contenu copié dans le presse-papiers.');return true}catch{toast('Enregistrement impossible dans cette vue.');return false}
+}
+$('b-csv').onclick=()=>{const[a,b]=range();saveFile('temps-effectif_'+dkey(a)+'_'+dkey(b-1)+'.csv',csv(),'text/csv')};
+
+/* ---------- sauvegarde ---------- */
+const stamp=t=>{const d=new Date(t);return dkey(t)+'_'+p2(d.getHours())+'h'+p2(d.getMinutes())};
+$('ver').textContent=VERSION;
+$('hist').innerHTML=HIST.map(([v,d,t])=>`<li><b>${v}</b> · ${d} : ${t}</li>`).join('');
+const LBK='tte-lastbk';
+function renderBk(){
+  let t=0;try{t=+localStorage.getItem(LBK)||0}catch{}
+  const el=$('bk-last');
+  if(!t){el.textContent=S.sessions.size?'Aucune sauvegarde faite sur cet appareil.':'Dernière sauvegarde : jamais';el.classList.toggle('late',S.sessions.size>0);return}
+  const days=Math.floor((Date.now()-t)/DAY);
+  el.textContent='Dernière sauvegarde : '+fr({day:'numeric',month:'long',year:'numeric'}).format(t)+' à '+hm(t)+(days>=7?' — il y a '+days+' jours, pensez à en refaire une.':'');
+  el.classList.toggle('late',days>=7);
+}
+$('b-bk').onclick=async()=>{
+  if(!guard())return;const now=Date.now();
+  const body={app:'temps-travail',version:VERSION,schema:1,savedAt:new Date(now).toISOString(),count:S.sessions.size,
+    sessions:[...S.sessions.values()].sort((a,b)=>a.start-b.start).map(({id,act,start,end,pause,note})=>({id,act,start,end,pause:pause||0,note:note||''})),run:S.run||null};
+  if(await saveFile('temps-travail_sauvegarde_v'+VERSION+'_'+stamp(now)+'.json',JSON.stringify(body,null,1),'application/json')){
+    try{localStorage.setItem(LBK,String(now))}catch{}renderBk();toast(body.count+' sessions sauvegardées (version '+VERSION+').');
+  }
+};
+$('b-prog').onclick=async()=>{
+  let html='';
+  try{const r=await fetch(location.href.split('#')[0],{cache:'no-store'});if(r.ok)html=await r.text()}catch{}
+  if(!/^\s*<!DOCTYPE html>/i.test(html)){toast('Copie du programme impossible depuis cette vue.');return}
+  if(await saveFile('temps-travail_v'+VERSION+'.html',html,'text/html'))toast('Programme version '+VERSION+' téléchargé.');
+};
+let pending=null;
+const okId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,60}$/.test(x);
+function cleanSession(x){
+  if(!x||typeof x!=='object'||!A[x.act])return null;
+  const start=+x.start,end=+x.end,pause=Math.max(0,+x.pause||0);
+  if(!isFinite(start)||!isFinite(end)||end<=start||end-start>3*DAY)return null;
+  return{id:okId(x.id)?x.id:uid(),act:x.act,start,end,pause:Math.min(pause,end-start),note:String(x.note??'').slice(0,500)};
+}
+$('f-restore').onchange=async e=>{
+  const f=e.target.files?.[0];e.target.value='';if(!f||!guard())return;
+  let d;try{d=JSON.parse(await f.text())}catch{toast('Ce fichier n\'est pas une sauvegarde lisible.');return}
+  if(d?.app!=='temps-travail'||!Array.isArray(d.sessions)){toast('Ce fichier n\'est pas une sauvegarde de Temps de travail.');return}
+  const list=d.sessions.map(cleanSession).filter(Boolean);
+  const same=(a,b)=>a&&a.act===b.act&&a.start===b.start&&a.end===b.end&&(a.pause||0)===b.pause&&(a.note||'')===b.note;
+  const add=list.filter(s=>!S.sessions.has(s.id)),chg=list.filter(s=>S.sessions.has(s.id)&&!same(S.sessions.get(s.id),s));
+  pending={add,chg,before:chg.map(s=>S.sessions.get(s.id))};
+  const when=d.savedAt&&!isNaN(Date.parse(d.savedAt))?fr({day:'numeric',month:'long',year:'numeric'}).format(Date.parse(d.savedAt))+' à '+hm(Date.parse(d.savedAt)):'date inconnue';
+  const lines=['Sauvegarde du '+when+', version '+(typeof d.version==='string'?d.version.slice(0,12):'inconnue'),
+    list.length+' sessions dans le fichier'+(d.sessions.length>list.length?' ('+(d.sessions.length-list.length)+' illisibles, ignorées)':''),
+    add.length+' nouvelles à ajouter',chg.length+' différentes, remplacées par la version du fichier',
+    (list.length-add.length-chg.length)+' déjà identiques'];
+  $('rsum').innerHTML=lines.map(l=>'<span>'+esc(l)+'</span>').join('');
+  $('r-ok').disabled=!(add.length+chg.length);
+  $('rdlg').showModal();
+};
+$('r-cancel').onclick=()=>{pending=null;$('rdlg').close()};
+$('rfrm').onsubmit=e=>{
+  e.preventDefault();const p=pending;pending=null;$('rdlg').close();if(!p)return;
+  for(const s of[...p.add,...p.chg])api.put(s);
+  toast((p.add.length+p.chg.length)+' sessions restaurées.',()=>{p.add.forEach(s=>api.del(s.id));p.before.forEach(s=>api.put(s))});
 };
 $('b-copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());toast('Bilan copié.')}catch{toast('Copie refusée par le navigateur.')}};
 
 /* ---------- render ---------- */
-function renderAll(){renderLive();renderReport();renderJournal()}
+function renderAll(){renderLive();renderReport();renderJournal();renderBk()}
 setInterval(()=>{if(S.run&&!isPaused(S.run)){renderReport();renderJournal()}},60000);
 renderAll();
 boot();
