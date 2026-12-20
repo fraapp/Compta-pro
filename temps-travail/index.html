@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Temps de travail">
 <meta name="theme-color" content="#0b0b0b">
-<meta name="version" content="1.1.0">
+<meta name="version" content="1.2.0">
 <title>Temps de travail effectif</title>
-<meta name="claude:search" content="Chronomètre de temps de travail effectif par activité, avec sauvegarde et restauration des données : on lance un chrono sur une activité, on met en pause, on reprend, et seul le temps réellement travaillé est compté. Rapports par jour, semaine, mois ou année avec barres par activité, journal des sessions modifiable et export CSV. Style horaire suisse en blanc, noir et rouge, comme une pointeuse ou un timesheet.">
+<meta name="claude:search" content="Chronomètre de temps de travail effectif par activité, avec sauvegarde, restauration et export de toutes les données pour Claude : on lance un chrono sur une activité, on met en pause, on reprend, et seul le temps réellement travaillé est compté. Rapports par jour, semaine, mois ou année avec barres par activité, journal des sessions modifiable et export CSV. Style horaire suisse en blanc, noir et rouge, comme une pointeuse ou un timesheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -50,11 +50,14 @@ input,select,textarea{min-height:44px;border:2px solid var(--line);background:va
 .live .ctl button{border-color:#fff;background:transparent;color:#fff}
 .live .ctl button.pri{background:var(--red);border-color:var(--red)}
 .live .row2{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px}
+.live .row2[hidden]{display:none}
+@media(max-width:600px){.live.idle #clock{font-size:44px}.live.idle #lmeta{display:none}.live.idle{gap:8px}}
 .live input{background:transparent;border-color:#444;color:#fff}
 .live label{font-size:13px;color:#bdbdbd;display:grid;gap:4px}
 .today{display:flex;align-items:baseline;gap:10px;border-top:1px solid #333;padding-top:12px}
 .today b{font-size:28px;font-stretch:112%;font-weight:800}
 .tiles{display:grid;gap:10px;align-content:start}
+.tiles .tiles{gap:10px}
 .tiles h3{font-size:15px;font-stretch:100%;font-weight:700;color:var(--grey);margin:6px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
 .tile{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 12px;text-align:left;padding:14px;min-height:92px;border:2px solid var(--line);background:var(--bg);font-weight:400;align-content:start}
@@ -139,10 +142,40 @@ dialog label{display:grid;gap:4px;font-weight:600;font-size:15px}
 .calc{background:var(--soft);padding:10px 12px;font-weight:700}
 .dact{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 .dact .del{margin-right:auto;color:var(--red);border-color:var(--red)}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);z-index:9}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);z-index:9}
 #toast[hidden]{display:none}
 #toast button{border-color:var(--bg);background:transparent;color:var(--bg);min-height:36px;padding:4px 12px}
-.foot{color:var(--grey);font-size:14px;border-top:2px solid var(--line)}
+.foot{color:var(--grey);font-size:14px;border-top:2px solid var(--line);padding-bottom:110px}
+.vbadge{font-size:14px;border:2px solid var(--ink);padding:2px 8px;font-weight:600}
+.vbadge b{font-weight:800}
+.links{display:flex;gap:6px;padding-top:14px}
+.links a{flex:none;color:var(--ink);text-decoration:none;border:2px solid var(--line);padding:8px 12px;min-height:40px;font-weight:600;font-size:15px}
+.links a:focus-visible{outline:3px solid var(--red)}
+.claude{background:var(--soft);border-top:8px solid var(--red)}
+.cl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:center}
+@media(max-width:760px){.cl{grid-template-columns:minmax(0,1fr)}}
+.cl .lead{font-size:18px;margin:0 0 8px}
+.steps{margin:0;padding-left:22px}.steps li{margin-bottom:4px}
+.cl .act{display:grid;gap:10px}
+.big-b{min-height:60px;font-size:19px}
+#mini{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--panel);color:#fff;display:flex;align-items:center;gap:12px;padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#mini[hidden]{display:none}
+#mini .mdot{width:12px;height:12px;background:var(--red);flex:none}
+#mini.pause .mdot{background:#fff}
+#m-act{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}
+#m-clock{font-size:22px;font-stretch:112%;font-variant-numeric:tabular-nums}
+#mini button{border-color:#fff;background:transparent;color:#fff;padding:6px 14px}
+@media(max-width:600px){
+ .hero{gap:16px}
+ .live{min-height:0;padding:18px}
+ .grid,.group .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tile{padding:12px 10px;min-height:76px;grid-template-columns:14px minmax(0,1fr);gap:2px 8px;font-size:15px}
+ .tile .sw{width:14px;height:14px}
+ .tile .t{font-size:13px}
+ .group{padding:10px}
+ .top h1{font-size:22px}
+ .rh{gap:10px 14px}
+}
 .save{border-top:8px solid var(--ink)}
 .ver{font-size:15px;color:var(--grey)}.ver b{color:var(--ink)}
 .saves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
@@ -170,11 +203,13 @@ details.hist li{margin-bottom:6px}
 <div class="wrap">
 <claude-header class="top">
   <h1>Temps de travail effectif</h1>
+  <span class="vbadge" title="Version de l'application">Version <b id="ver-top">1.2.0</b></span>
   <span class="sub" id="today-lbl"></span>
   <span id="store">Connexion…</span>
 </claude-header>
 
-<section class="hero">
+<nav class="links scroll" aria-label="Sections"><a href="#chrono">Chrono</a><a href="#bilan">Bilan</a><a href="#journal">Journal</a><a href="#claude">Pour Claude</a><a href="#sauvegarde">Sauvegarde</a></nav>
+<section class="hero" id="chrono">
   <div class="live" id="live">
     <div class="st"><span class="dot"></span><span id="lstate">Aucun chrono en cours</span></div>
     <div id="lact">Choisissez une activité pour démarrer</div>
@@ -193,18 +228,14 @@ details.hist li{margin-bottom:6px}
   </div>
 
   <div class="tiles">
-    <div class="grid" id="tiles-main"></div>
-    <div class="group">
-      <div class="gh">Communication Corpoream <span id="comm-today"></span></div>
-      <div class="grid" id="tiles-comm"></div>
-    </div>
-    <p class="hint">Touchez une activité pour lancer le chrono. Touchez-en une autre pour changer d'activité : la session en cours est enregistrée. Barre d'espace : pause ou reprise.</p>
+    <div id="tiles-all" class="tiles"></div>
+    <p class="hint">Touchez une activité pour lancer le chrono. Touchez-en une autre pour changer : la session en cours est enregistrée.</p>
   </div>
 </section>
 </div>
 </div>
 
-<section class="band rep" style="margin-top:clamp(28px,4vw,56px)">
+<section class="band rep" id="bilan" style="margin-top:clamp(28px,4vw,56px)">
 <div class="wrap">
   <div class="rh">
     <h2>Bilan</h2>
@@ -240,7 +271,7 @@ details.hist li{margin-bottom:6px}
 </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band" id="journal" style="padding-top:0">
 <div class="wrap">
   <div class="jh">
     <h2>Journal des sessions</h2>
@@ -259,9 +290,26 @@ details.hist li{margin-bottom:6px}
 </div>
 </section>
 
+<section class="band claude" id="claude">
+<div class="wrap">
+  <div class="jh"><h2>Pour Claude</h2><span class="ver">Version <b class="vnum">1.2.0</b></span></div>
+  <div class="cl">
+    <div>
+      <p class="lead">Toutes vos données en une fois, déjà expliquées pour Claude : chaque session, les totaux par mois et par activité, et la version de l'application.</p>
+      <ol class="steps"><li>Touchez <b>Copier pour Claude</b>.</li><li>Ouvrez l'app Claude et démarrez une conversation.</li><li>Collez, puis posez votre question : « Fais-moi le bilan de décembre », « Où part mon temps de communication ? »…</li></ol>
+    </div>
+    <div class="act">
+      <button class="pri big-b" id="b-claude">Copier pour Claude</button>
+      <button id="b-claude-f">Fichier pour Claude</button>
+      <span class="last" id="cl-info"></span>
+    </div>
+  </div>
+</div>
+</section>
+
 <section class="band save" id="sauvegarde">
 <div class="wrap">
-  <div class="jh"><h2>Sauvegarde</h2><span class="ver">Version <b id="ver"></b></span></div>
+  <div class="jh"><h2>Sauvegarde</h2><span class="ver">Version <b id="ver">1.2.0</b></span></div>
   <div class="saves">
     <div class="card">
       <h3>Mes données</h3>
@@ -318,20 +366,28 @@ details.hist li{margin-bottom:6px}
   </form>
 </dialog>
 
+<div id="mini" hidden><span class="mdot"></span><span id="m-act"></span><b id="m-clock">0:00:00</b><button id="m-pause">Pause</button></div>
 <div id="toast" hidden role="status"><span id="t-msg"></span><button id="t-undo" hidden>Annuler</button></div>
 
 <script>
 {
+/* id = clé enregistrée dans les données : ne jamais renommer un id existant */
 const ACTS=[
   {id:'creation',name:'Création contenus Corpoream',c:'#e4002b'},
   {id:'kine',name:'Cabinet de kiné',c:'#1f5fd1'},
-  {id:'braises',name:'Mes braises',c:'#f07c00'},
   {id:'comm-reseau',name:'Communication réseau',g:'comm',c:'#4b2a99'},
   {id:'comm-conf',name:'Conférences',g:'comm',c:'#6a3fc7'},
   {id:'comm-soins',name:'Soins sur table',g:'comm',c:'#8a5ce6'},
-  {id:'comm-zoom',name:'Zoom',g:'comm',c:'#a98af0'}
+  {id:'comm-zoom',name:'Zoom',g:'comm',c:'#a98af0'},
+  {id:'braises-pianos',name:'Pianos',g:'braises',c:'#b85400'},
+  {id:'braises-bien',name:'Bien-être',g:'braises',c:'#f07c00'},
+  {id:'braises-culture',name:'Culture',g:'braises',c:'#f5a040'},
+  {id:'braises-autres',name:'Autres',g:'braises',c:'#f9c27f'},
+  {id:'braises',name:'Non précisé (avant 1.2.0)',g:'braises',c:'#7a4100',old:true}
 ];
-const GROUP={comm:{name:'Communication Corpoream',c:'#6a3fc7'}};
+const GROUP={comm:{name:'Communication Corpoream',c:'#6a3fc7'},braises:{name:'Mes braises',c:'#f07c00'}};
+const TOP=[{id:'creation'},{id:'kine'},{g:'comm'},{g:'braises'}];
+const subs=(g,withOld)=>ACTS.filter(a=>a.g===g&&(withOld||!a.old));
 const A=Object.fromEntries(ACTS.map(a=>[a.id,a]));
 const actName=id=>A[id]?(A[id].g?GROUP[A[id].g].name+' · '+A[id].name:A[id].name):'Activité inconnue';
 const actShort=id=>A[id]?.name||'Activité inconnue';
@@ -349,8 +405,9 @@ const sod=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
 const parseLocal=(date,time)=>{const[y,m,d]=date.split('-').map(Number);const[h,mi]=(time||'00:00').split(':').map(Number);return new Date(y,m-1,d,h,mi).getTime()};
 const fr=(o)=>new Intl.DateTimeFormat('fr-FR',o);
 const uid=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const VERSION='1.1.0';
+const VERSION='1.2.0';
 const HIST=[
+  ['1.2.0','20 décembre 2026','Export « Pour Claude » de toutes les données en une fois ; Mes braises détaillé (Pianos, Bien-être, Culture, Autres) ; version affichée en haut ; affichage pensé pour le téléphone, avec mini-chrono en bas d’écran.'],
   ['1.1.0','20 décembre 2026','Sauvegarde et restauration des données, copie du programme, numéro de version.'],
   ['1.0.0','20 décembre 2026','Première version : chrono par activité sans les pauses, bilans, journal, export CSV.']
 ];
@@ -448,8 +505,8 @@ addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT|BUTT
 
 /* ---------- tiles & live ---------- */
 const tileHTML=a=>`<button class="tile" data-act="${a.id}" style="--c:${a.c}"><span class="sw" style="background:${a.c}"></span><span class="n">${esc(a.name)}</span><span class="t" data-tt="${a.id}">0 min aujourd'hui</span></button>`;
-$('tiles-main').innerHTML=ACTS.filter(a=>!a.g).map(tileHTML).join('');
-$('tiles-comm').innerHTML=ACTS.filter(a=>a.g).map(tileHTML).join('');
+$('tiles-all').innerHTML='<div class="grid">'+TOP.filter(t=>t.id).map(t=>tileHTML(A[t.id])).join('')+'</div>'
+  +TOP.filter(t=>t.g).map(t=>`<div class="group"><div class="gh">${esc(GROUP[t.g].name)} <span data-gt="${t.g}"></span></div><div class="grid">${subs(t.g).map(tileHTML).join('')}</div></div>`).join('');
 document.querySelector('.tiles').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)startAct(b.dataset.act)});
 
 function all(now=Date.now()){
@@ -459,7 +516,7 @@ function all(now=Date.now()){
 }
 function renderLive(){
   const now=Date.now(),r=S.run,L=$('live');
-  L.classList.toggle('run',!!r&&!isPaused(r));L.classList.toggle('pause',isPaused(r));
+  L.classList.toggle('run',!!r&&!isPaused(r));L.classList.toggle('idle',!r);L.classList.toggle('pause',isPaused(r));
   ['b-pause','b-stop','b-cancel'].forEach(i=>$(i).hidden=!r);$('lfields').hidden=!r;
   if(r){
     const p=pauseOf(r,now);
@@ -474,15 +531,21 @@ function renderLive(){
     $('lstate').textContent='Aucun chrono en cours';$('lact').textContent='Choisissez une activité pour démarrer';$('clock').textContent='0:00:00';
     $('lmeta').innerHTML='<span>Seul le temps travaillé compte : les pauses sont retirées.</span>';
   }
-  const t0=sod(now),per={};let tot=0,comm=0;
-  for(const s of all(now)){if(s.start<t0||s.start>=t0+DAY)continue;const e=effOf(s);per[s.act]=(per[s.act]||0)+e;tot+=e;if(A[s.act]?.g)comm+=e}
-  $('today-tot').textContent=fmt(tot);$('comm-today').textContent=fmt(comm)+' aujourd\'hui';
+  const t0=sod(now),per={},gt={};let tot=0;
+  for(const s of all(now)){if(s.start<t0||s.start>=t0+DAY)continue;const e=effOf(s);per[s.act]=(per[s.act]||0)+e;tot+=e;const g=A[s.act]?.g;if(g)gt[g]=(gt[g]||0)+e}
+  $('today-tot').textContent=fmt(tot);
+  document.querySelectorAll('[data-gt]').forEach(el=>el.textContent=fmt(gt[el.dataset.gt]||0)+' aujourd\'hui');
+  const mini=$('mini');mini.hidden=!r||liveVisible;
+  if(r){mini.classList.toggle('pause',isPaused(r));$('m-act').textContent=actShort(r.act);$('m-clock').textContent=clock(now-r.start-pauseOf(r,now));$('m-pause').textContent=isPaused(r)?'Reprendre':'Pause'}
   document.querySelectorAll('[data-tt]').forEach(el=>el.textContent=fmt(per[el.dataset.tt]||0)+' aujourd\'hui');
   document.querySelectorAll('.tile').forEach(el=>el.classList.toggle('on',r?.act===el.dataset.act));
   $('today-lbl').textContent=fr({weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
   document.title=r&&!isPaused(r)?clock(now-r.start-pauseOf(r,now))+' · '+actShort(r.act):'Temps de travail effectif';
 }
 setInterval(renderLive,1000);
+let liveVisible=true;
+try{const io=new IntersectionObserver(es=>{liveVisible=es[0].isIntersecting;renderLive()});io.observe($('live'))}catch{}
+$('m-pause').onclick=togglePause;
 
 /* ---------- period ---------- */
 const P={kind:'week',ref:Date.now()};
@@ -538,13 +601,12 @@ function renderReport(){
   // bars
   if(!list.length){$('bars').innerHTML='<p class="empty">Aucune session sur cette période. Touchez une activité en haut pour lancer le chrono, ou ajoutez une session dans le journal.</p>'}
   else{
-    const comm=ACTS.filter(x=>x.g).reduce((t,x)=>t+(per[x.id]||0),0);
-    const max=Math.max(1,...ACTS.filter(x=>!x.g).map(x=>per[x.id]||0),comm);
+    const gsum=g=>subs(g,true).reduce((t,x)=>t+(per[x.id]||0),0);
+    const max=Math.max(1,...TOP.map(t=>t.id?per[t.id]||0:gsum(t.g)));
     const pct=v=>eff?Math.round(v/eff*100):0;
     const row=(l,v,c,cls='')=>`<div class="bar ${cls}"><span class="l">${esc(l)}</span><span class="v">${fmt(v)}<small>${pct(v)} %</small></span><div class="tr"><div class="fi" style="width:${v/max*100}%;background:${c}"></div></div></div>`;
-    $('bars').innerHTML=ACTS.filter(x=>!x.g).map(x=>row(x.name,per[x.id]||0,x.c)).join('')
-      +row(GROUP.comm.name,comm,GROUP.comm.c,'grp')
-      +ACTS.filter(x=>x.g).map(x=>row(x.name,per[x.id]||0,x.c,'sub')).join('');
+    $('bars').innerHTML=TOP.map(t=>t.id?row(A[t.id].name,per[t.id]||0,A[t.id].c)
+      :row(GROUP[t.g].name,gsum(t.g),GROUP[t.g].c,'grp')+subs(t.g,true).filter(x=>!x.old||per[x.id]).map(x=>row(x.name,per[x.id]||0,x.c,'sub')).join('')).join('');
   }
 
   // chart
@@ -574,9 +636,10 @@ function renderReport(){
 }
 
 /* ---------- journal ---------- */
-$('filt').innerHTML='<option value="">Toutes les activités</option>'+ACTS.filter(a=>!a.g).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')+`<option value="comm">${GROUP.comm.name} (tout)</option>`+ACTS.filter(a=>a.g).map(a=>`<option value="${a.id}">— ${esc(a.name)}</option>`).join('');
+$('filt').innerHTML='<option value="">Toutes les activités</option>'+TOP.map(t=>t.id?`<option value="${t.id}">${esc(A[t.id].name)}</option>`
+  :`<option value="g:${t.g}">${esc(GROUP[t.g].name)} (tout)</option>`+subs(t.g,true).map(a=>`<option value="${a.id}">— ${esc(a.name)}</option>`).join('')).join('');
 $('filt').onchange=()=>renderJournal();
-const filtered=()=>{const f=$('filt').value;return current.filter(s=>!f||s.act===f||(f==='comm'&&A[s.act]?.g==='comm'))};
+const filtered=()=>{const f=$('filt').value;return current.filter(s=>!f||s.act===f||(f.startsWith('g:')&&A[s.act]?.g===f.slice(2)))};
 function renderJournal(){
   const rows=filtered();
   $('j-empty').hidden=rows.length>0;
@@ -593,7 +656,8 @@ $('rows').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;if(tr.datase
 addEventListener('claude:export',e=>e.detail.setRows('#list',filtered().map(s=>({Date:dkey(s.start),Activité:actName(s.act),Début:hm(s.start),Fin:s.live?'en cours':hm(s.end),Pauses:fmt(s.pause||0),Effectif:fmt(effOf(s)),Note:s.note||''}))));
 
 /* ---------- dialog ---------- */
-$('f-act').innerHTML=ACTS.filter(a=>!a.g).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')+`<optgroup label="${GROUP.comm.name}">${ACTS.filter(a=>a.g).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</optgroup>`;
+$('f-act').innerHTML=TOP.map(t=>t.id?`<option value="${t.id}">${esc(A[t.id].name)}</option>`
+  :`<optgroup label="${esc(GROUP[t.g].name)}">${subs(t.g,true).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</optgroup>`).join('');
 let editing=null;
 function readDlg(){
   const d=$('f-date').value,s=$('f-start').value,e=$('f-end').value;if(!d||!s||!e)return null;
@@ -607,7 +671,8 @@ function openDlg(s){
   editing=s||null;
   $('d-title').textContent=s?'Modifier la session':'Ajouter une session';$('f-del').hidden=!s;
   const now=Date.now();
-  $('f-act').value=s?.act||$('filt').value.replace(/^comm$/,'comm-reseau')||'creation';
+  const fv=$('filt').value;
+  $('f-act').value=s?.act||(fv.startsWith('g:')?subs(fv.slice(2))[0].id:fv)||'creation';
   $('f-date').value=dkey(s?.start??now);$('f-start').value=s?hm(s.start):hm(now-60*MIN);$('f-end').value=s?hm(s.end):hm(now);
   $('f-pause').value=s?Math.round((s.pause||0)/MIN):0;$('f-note').value=s?.note||'';calc();
   $('dlg').showModal();
@@ -633,10 +698,18 @@ function csv(){
 function summary(){
   const[a,b]=range();const per={};let eff=0,pause=0;
   for(const s of current){const e=effOf(s);per[s.act]=(per[s.act]||0)+e;eff+=e;pause+=s.pause||0}
-  const comm=ACTS.filter(x=>x.g).reduce((t,x)=>t+(per[x.id]||0),0);
-  return[`Bilan ${plabel([a,b])} — travail effectif : ${fmt(eff)} (pauses retirées : ${fmt(pause)})`,
-    ...ACTS.filter(x=>!x.g).map(x=>`• ${x.name} : ${fmt(per[x.id]||0)}`),
-    `• ${GROUP.comm.name} : ${fmt(comm)}`,...ACTS.filter(x=>x.g).map(x=>`   – ${x.name} : ${fmt(per[x.id]||0)}`)].join('\n');
+  return[`Bilan ${plabel([a,b])} — travail effectif : ${fmt(eff)} (pauses retirées : ${fmt(pause)}) — Temps de travail v${VERSION}`,
+    ...treeLines(per,'• ','   – ')].join('\n');
+}
+function treeLines(per,b1,b2){
+  const out=[];
+  for(const t of TOP){
+    if(t.id){out.push(b1+A[t.id].name+' : '+fmt(per[t.id]||0));continue}
+    const l=subs(t.g,true).filter(x=>!x.old||per[x.id]);
+    out.push(b1+GROUP[t.g].name+' : '+fmt(l.reduce((n,x)=>n+(per[x.id]||0),0)));
+    for(const x of l)out.push(b2+x.name+' : '+fmt(per[x.id]||0));
+  }
+  return out;
 }
 async function saveFile(name,text,type){
   const blob=new Blob([text],{type});
@@ -644,11 +717,52 @@ async function saveFile(name,text,type){
   try{const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data:blob});return true}}catch(e){if(e?.code){toast('Enregistrement annulé.');return false}}
   try{await navigator.clipboard.writeText(text);toast('Téléchargement indisponible ici : contenu copié dans le presse-papiers.');return true}catch{toast('Enregistrement impossible dans cette vue.');return false}
 }
-$('b-csv').onclick=()=>{const[a,b]=range();saveFile('temps-effectif_'+dkey(a)+'_'+dkey(b-1)+'.csv',csv(),'text/csv')};
+$('b-csv').onclick=()=>{const[a,b]=range();saveFile('temps-effectif_v'+VERSION+'_'+dkey(a)+'_'+dkey(b-1)+'.csv',csv(),'text/csv')};
+
+/* ---------- pour Claude ---------- */
+function claudeText(){
+  const now=Date.now();
+  const list=all(now).sort((a,b)=>a.start-b.start);
+  const dfl=fr({weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const clean=v=>String(v??'').replace(/[;\r\n]+/g,' ').trim();
+  const L=[];
+  L.push('# Temps de travail effectif — toutes les données pour Claude','');
+  L.push('Application « Temps de travail effectif », **version '+VERSION+'**. Export du '+dfl.format(now)+' à '+hm(now)+'.');
+  if(!list.length){L.push('','Aucune session enregistrée pour l\'instant.');return L.join('\n')}
+  L.push(list.length+' sessions, du '+dfl.format(list[0].start)+' au '+dfl.format(list[list.length-1].start)+'.','');
+  L.push('## Comment lire ces données','');
+  L.push('- Chaque ligne de la section « Sessions » est une période de travail, chronométrée ou saisie à la main.');
+  L.push('- `effectif_min` = temps réellement travaillé, en minutes, pauses et arrêts déjà retirés. C\'est le chiffre à utiliser pour tous les calculs.');
+  L.push('- `brut_min` = durée du début à la fin ; `pauses_min` = temps de pause retiré.');
+  L.push('- Heures locales sur 24 h. Une session compte pour le jour où elle a commencé.');
+  L.push('- Activités et sous-activités :');
+  for(const t of TOP){if(t.id)L.push('  - '+A[t.id].name);else L.push('  - '+GROUP[t.g].name+' : '+subs(t.g,true).map(x=>x.name).join(', '))}
+  if(S.run)L.push('- La session marquée « en cours » n\'est pas terminée : sa durée est comptée jusqu\'au moment de l\'export.');
+  L.push('');
+  const months=new Map();
+  for(const s of list){const d=new Date(s.start),k=d.getFullYear()+'-'+p2(d.getMonth()+1);if(!months.has(k))months.set(k,{t:s.start,per:{},tot:0,pause:0,days:new Set()});const m=months.get(k),e=effOf(s);m.per[s.act]=(m.per[s.act]||0)+e;m.tot+=e;m.pause+=s.pause||0;m.days.add(dkey(s.start))}
+  const allPer={};let tot=0;for(const s of list){const e=effOf(s);allPer[s.act]=(allPer[s.act]||0)+e;tot+=e}
+  L.push('## Total sur toute la période : '+fmt(tot),'',...treeLines(allPer,'- ','  - '),'');
+  L.push('## Totaux par mois','');
+  for(const m of months.values()){
+    L.push('### '+fr({month:'long',year:'numeric'}).format(m.t)+' — '+fmt(m.tot)+' effectif, '+fmt(m.pause)+' de pauses, '+m.days.size+' jours travaillés','');
+    L.push(...treeLines(m.per,'- ','  - ').filter(l=>!/ : 0 min$/.test(l)),'');
+  }
+  L.push('## Sessions','','```csv','date;jour;categorie;activite;debut;fin;brut_min;pauses_min;effectif_min;note');
+  for(const s of list){const a=A[s.act];L.push([dkey(s.start),fr({weekday:'long'}).format(s.start),a?.g?GROUP[a.g].name:(a?.name||s.act),a?.name||s.act,hm(s.start),s.live?'en cours':hm(s.end),Math.round((s.end-s.start)/MIN),Math.round((s.pause||0)/MIN),Math.round(effOf(s)/MIN),clean(s.note)].map(clean).join(';'))}
+  L.push('```','','Fin des données (version '+VERSION+').');
+  return L.join('\n');
+}
+$('b-claude').onclick=async()=>{
+  if(!guard())return;const t=claudeText();
+  try{await navigator.clipboard.writeText(t);toast('Copié ('+S.sessions.size+' sessions, version '+VERSION+'). Ouvrez Claude et collez.')}
+  catch{saveFile('temps-travail_pour-claude_v'+VERSION+'_'+stamp(Date.now())+'.md',t,'text/markdown')}
+};
+$('b-claude-f').onclick=()=>{if(guard())saveFile('temps-travail_pour-claude_v'+VERSION+'_'+stamp(Date.now())+'.md',claudeText(),'text/markdown')};
 
 /* ---------- sauvegarde ---------- */
 const stamp=t=>{const d=new Date(t);return dkey(t)+'_'+p2(d.getHours())+'h'+p2(d.getMinutes())};
-$('ver').textContent=VERSION;
+document.querySelectorAll('#ver,#ver-top,.vnum').forEach(e=>e.textContent=VERSION);
 $('hist').innerHTML=HIST.map(([v,d,t])=>`<li><b>${v}</b> · ${d} : ${t}</li>`).join('');
 const LBK='tte-lastbk';
 function renderBk(){
@@ -707,7 +821,7 @@ $('rfrm').onsubmit=e=>{
 $('b-copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());toast('Bilan copié.')}catch{toast('Copie refusée par le navigateur.')}};
 
 /* ---------- render ---------- */
-function renderAll(){renderLive();renderReport();renderJournal();renderBk()}
+function renderAll(){renderLive();renderReport();renderJournal();renderBk();$('cl-info').textContent=S.sessions.size+' sessions enregistrées · version '+VERSION}
 setInterval(()=>{if(S.run&&!isPaused(S.run)){renderReport();renderJournal()}},60000);
 renderAll();
 boot();
