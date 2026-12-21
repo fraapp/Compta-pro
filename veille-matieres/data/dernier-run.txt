@@ -2,27 +2,27 @@
  "wb": "Fichier publié le 2 décembre 2026",
  "ecb": "Taux de référence mensuels",
  "es": "Indices mensuels UE-27",
- "cx": "39011090: HTTP 500 { \"error\": [{\"status\": 500,\"id\": SERVER,\"label\": \"EJB Exception: \"}]}",
+ "cx": "48052400: HTTP 500 { \"error\": [{\"status\": 500,\"id\": SERVER,\"label\": \"EJB Exception: \"}]}; 47032100: HTTP 500 { \"error\": [{\"status\": 500,\"id\": SERVER,\"label\": \"EJB Exception: \"}]}; 39031900: HTTP 500 { \"error\": [{\"status\": 500,\"id\": SERVER,\"label\": \"EJB Exception: \"}]}; 39011090: HTTP 500 { \"error\": [{\"status\": 500,\"id\": SERVER,\"label\": \"EJB Exception: \"}]}; 39077000: HTTP 500 { \"error\": [{\"status\": 500,\"id\": SERVER,\"label\": \"EJB Exception: \"}]}",
  "wm": "Dernière cotation lue : 2026-12-18",
  "fred": "Source indisponible : DCOILBRENTEU: The read operation timed out",
  "yf": "Dernière cotation lue : 2026-12-21",
- "ecbd": "Partiellement lue. USD: échec après plusieurs essais",
+ "ecbd": "Dernière cotation lue : 2026-12-21",
  "lr": "Source indisponible : OCC 1.05: aucune cotation",
  "sina": "Dernière cotation lue : 2026-12-21",
  "ec": "Dernière cotation lue : 2026-12-21"
 }
-bilan {'nouveaux': 0, 'revises': 0, 'provisoires': 8}
+bilan {'nouveaux': 0, 'revises': 0, 'provisoires': 9}
 wb_aluminium    72 pts  dernier=2026-12 2935.63 (provisoire)
 wb_zinc         72 pts  dernier=2026-12 3511.93 (provisoire)
 wb_etain        72 pts  dernier=2026-12 41212.83 (provisoire)
 wb_brent        71 pts  dernier=2026-11 95.3
 wb_gaz          72 pts  dernier=2026-12 24.49 (provisoire)
 wb_charbon      71 pts  dernier=2026-11 146.4
-wb_mais         72 pts  dernier=2026-12 211.08 (provisoire)
-wb_sucre        72 pts  dernier=2026-12 0.381159 (provisoire)
+wb_mais         72 pts  dernier=2026-12 211.01 (provisoire)
+wb_sucre        72 pts  dernier=2026-12 0.380959 (provisoire)
 wb_minerai      72 pts  dernier=2026-12 90.01 (provisoire)
-ecb_usd         71 pts  dernier=2026-11 1.1063523809523812
-ecb_gbp         72 pts  dernier=2026-12 0.835584 (provisoire)
+ecb_usd         72 pts  dernier=2026-12 1.0798 (provisoire)
+ecb_gbp         72 pts  dernier=2026-12 0.835707 (provisoire)
 es_papier       70 pts  dernier=2026-10 125.1
 es_ondule       70 pts  dernier=2026-10 121.8
 es_verre        70 pts  dernier=2026-10 125.3
@@ -56,22 +56,22 @@ COTATIONS DU JOUR (en euros)
 lme_al       2026-12-18      2,732.62 €/t
 lme_zn       2026-12-18      3,303.91 €/t
 lme_sn       2026-12-18     38,443.57 €/t
-cn_hrc       2026-12-21        382.81 €/t HT
+cn_hrc       2026-12-21        382.67 €/t HT
 minerai      2026-12-18         83.62 €/t
 ttf          2026-12-21         66.40 €/MWh
 elec_be      2026-12-21        192.16 €/MWh
-cn_pe        2026-12-21        997.59 €/t HT
-cn_pp        2026-12-21      1,041.37 €/t HT
-cn_styrene   2026-12-21      1,090.21 €/t HT
-cn_pet       2026-12-21        954.55 €/t HT
-cn_pate      2026-12-21        562.62 €/t HT
-cn_offset    2026-12-21        442.50 €/t HT
-cn_verre     2026-12-21        113.83 €/t HT
-cn_soude     2026-12-21        127.03 €/t HT
-cn_amidon    2026-12-21        293.89 €/t HT
-mais         2026-12-21        165.60 €/t
-sucre        2026-12-21        364.35 €/t
-eurusd       2026-12-18          1.07 USD pour 1 €
+cn_pe        2026-12-21        997.24 €/t HT
+cn_pp        2026-12-21      1,041.01 €/t HT
+cn_styrene   2026-12-21      1,089.83 €/t HT
+cn_pet       2026-12-21        954.22 €/t HT
+cn_pate      2026-12-21        562.42 €/t HT
+cn_offset    2026-12-21        442.34 €/t HT
+cn_verre     2026-12-21        113.79 €/t HT
+cn_soude     2026-12-21        126.98 €/t HT
+cn_amidon    2026-12-21        293.79 €/t HT
+mais         2026-12-21        164.81 €/t
+sucre        2026-12-21        361.36 €/t
+eurusd       2026-12-21          1.07 USD pour 1 €
 
 COURS ESTIMÉS DU JOUR
 papier          ok                  125.1 indice 2021 = 100 ±2.5% fiab=faible err=1.8% vs inchangé 1.8% 
