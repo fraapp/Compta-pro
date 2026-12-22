@@ -2,11 +2,11 @@
  "wb": "Fichier publié le 2 décembre 2026",
  "ecb": "Taux de référence mensuels",
  "es": "Indices mensuels UE-27",
- "cx": "39011090: HTTP 500 { \"error\": [{\"status\": 500,\"id\": SERVER,\"label\": \"EJB Exception: \"}]}",
+ "cx": "47071000: HTTP 500 { \"error\": [{\"status\": 500,\"id\": SERVER,\"label\": \"EJB Exception: \"}]}; 440712: HTTP 500 { \"error\": [{\"status\": 500,\"id\": SERVER,\"label\": \"EJB Exception: \"}]}",
  "wm": "Dernière cotation lue : 2026-12-21",
  "fred": "Source indisponible : DCOILBRENTEU: The read operation timed out",
  "yf": "Dernière cotation lue : 2026-12-22",
- "ecbd": "Dernière cotation lue : 2026-12-21",
+ "ecbd": "Dernière cotation lue : 2026-12-22",
  "lr": "Source indisponible : OCC 1.05: aucune cotation",
  "sina": "Dernière cotation lue : 2026-12-22",
  "ec": "Dernière cotation lue : 2026-12-22"
@@ -16,13 +16,13 @@ wb_aluminium    72 pts  dernier=2026-12 2932.06 (provisoire)
 wb_zinc         72 pts  dernier=2026-12 3513.61 (provisoire)
 wb_etain        72 pts  dernier=2026-12 41253.63 (provisoire)
 wb_brent        71 pts  dernier=2026-11 95.3
-wb_gaz          72 pts  dernier=2026-12 24.42 (provisoire)
+wb_gaz          72 pts  dernier=2026-12 24.41 (provisoire)
 wb_charbon      71 pts  dernier=2026-11 146.4
-wb_mais         72 pts  dernier=2026-12 211.19 (provisoire)
-wb_sucre        72 pts  dernier=2026-12 0.380543 (provisoire)
+wb_mais         72 pts  dernier=2026-12 211.11 (provisoire)
+wb_sucre        72 pts  dernier=2026-12 0.380503 (provisoire)
 wb_minerai      72 pts  dernier=2026-12 89.9 (provisoire)
 ecb_usd         72 pts  dernier=2026-12 1.0798 (provisoire)
-ecb_gbp         72 pts  dernier=2026-12 0.835707 (provisoire)
+ecb_gbp         72 pts  dernier=2026-12 0.835731 (provisoire)
 es_papier       70 pts  dernier=2026-10 125.1
 es_ondule       70 pts  dernier=2026-10 121.8
 es_verre        70 pts  dernier=2026-10 125.3
@@ -56,21 +56,21 @@ COTATIONS DU JOUR (en euros)
 lme_al       2026-12-21      2,703.84 €/t
 lme_zn       2026-12-21      3,316.05 €/t
 lme_sn       2026-12-21     39,320.07 €/t
-cn_hrc       2026-12-22        383.17 €/t HT
+cn_hrc       2026-12-22        383.65 €/t HT
 minerai      2026-12-21         83.27 €/t
-ttf          2026-12-22         70.24 €/MWh
+ttf          2026-12-22         69.79 €/MWh
 elec_be      2026-12-22        179.12 €/MWh
-cn_pe        2026-12-22      1,007.60 €/t HT
-cn_pp        2026-12-22      1,052.60 €/t HT
-cn_styrene   2026-12-22      1,085.14 €/t HT
-cn_pet       2026-12-22        960.13 €/t HT
-cn_pate      2026-12-22        564.39 €/t HT
-cn_offset    2026-12-22        451.47 €/t HT
-cn_verre     2026-12-22        112.31 €/t HT
-cn_soude     2026-12-22        127.35 €/t HT
-cn_amidon    2026-12-22        294.65 €/t HT
-mais         2026-12-22        163.90 €/t
-sucre        2026-12-22        359.10 €/t
+cn_pe        2026-12-22      1,008.86 €/t HT
+cn_pp        2026-12-22      1,053.92 €/t HT
+cn_styrene   2026-12-22      1,086.51 €/t HT
+cn_pet       2026-12-22        961.34 €/t HT
+cn_pate      2026-12-22        565.10 €/t HT
+cn_offset    2026-12-22        452.03 €/t HT
+cn_verre     2026-12-22        112.45 €/t HT
+cn_soude     2026-12-22        127.51 €/t HT
+cn_amidon    2026-12-22        295.02 €/t HT
+mais         2026-12-22        162.98 €/t
+sucre        2026-12-22        358.48 €/t
 eurusd       2026-12-21          1.07 USD pour 1 €
 
 COURS ESTIMÉS DU JOUR
