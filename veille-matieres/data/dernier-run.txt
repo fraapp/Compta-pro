@@ -6,7 +6,7 @@
  "wm": "Dernière cotation lue : 2026-12-23",
  "fred": "Source indisponible : DCOILBRENTEU: The read operation timed out",
  "yf": "Dernière cotation lue : 2026-12-24",
- "ecbd": "Dernière cotation lue : 2026-12-23",
+ "ecbd": "Dernière cotation lue : 2026-12-24",
  "lr": "Source indisponible : OCC 1.05: aucune cotation",
  "sina": "Dernière cotation lue : 2026-12-24",
  "ec": "Source indisponible : BE: aucune donnée"
@@ -18,11 +18,11 @@ wb_etain        72 pts  dernier=2026-12 41252.17 (provisoire)
 wb_brent        71 pts  dernier=2026-11 95.3
 wb_gaz          72 pts  dernier=2026-12 24.25 (provisoire)
 wb_charbon      71 pts  dernier=2026-11 146.4
-wb_mais         72 pts  dernier=2026-12 211.44 (provisoire)
-wb_sucre        72 pts  dernier=2026-12 0.380244 (provisoire)
+wb_mais         72 pts  dernier=2026-12 211.41 (provisoire)
+wb_sucre        72 pts  dernier=2026-12 0.380148 (provisoire)
 wb_minerai      72 pts  dernier=2026-12 89.7 (provisoire)
-ecb_usd         72 pts  dernier=2026-12 1.078459 (provisoire)
-ecb_gbp         72 pts  dernier=2026-12 0.835788 (provisoire)
+ecb_usd         72 pts  dernier=2026-12 1.077961 (provisoire)
+ecb_gbp         72 pts  dernier=2026-12 0.835866 (provisoire)
 es_papier       70 pts  dernier=2026-10 125.1
 es_ondule       70 pts  dernier=2026-10 121.8
 es_verre        70 pts  dernier=2026-10 125.3
@@ -56,21 +56,21 @@ COTATIONS DU JOUR (en euros)
 lme_al       2026-12-23      2,594.12 €/t
 lme_zn       2026-12-23      3,392.02 €/t
 lme_sn       2026-12-23     38,958.61 €/t
-cn_hrc       2026-12-24        385.14 €/t HT
+cn_hrc       2026-12-24        385.91 €/t HT
 minerai      2026-12-23         83.25 €/t
 ttf          2026-12-23         66.51 €/MWh
-cn_pe        2026-12-24      1,019.17 €/t HT
-cn_pp        2026-12-24      1,063.68 €/t HT
-cn_styrene   2026-12-24      1,066.27 €/t HT
-cn_pet       2026-12-24        958.21 €/t HT
-cn_pate      2026-12-24        562.32 €/t HT
-cn_offset    2026-12-24        451.29 €/t HT
-cn_verre     2026-12-24        111.65 €/t HT
-cn_soude     2026-12-24        126.98 €/t HT
-cn_amidon    2026-12-24        291.30 €/t HT
-mais         2026-12-24        164.71 €/t
-sucre        2026-12-24        362.96 €/t
-eurusd       2026-12-23          1.07 USD pour 1 €
+cn_pe        2026-12-24      1,021.19 €/t HT
+cn_pp        2026-12-24      1,065.79 €/t HT
+cn_styrene   2026-12-24      1,068.39 €/t HT
+cn_pet       2026-12-24        960.12 €/t HT
+cn_pate      2026-12-24        563.43 €/t HT
+cn_offset    2026-12-24        452.18 €/t HT
+cn_verre     2026-12-24        111.87 €/t HT
+cn_soude     2026-12-24        127.23 €/t HT
+cn_amidon    2026-12-24        291.88 €/t HT
+mais         2026-12-24        164.08 €/t
+sucre        2026-12-24        360.74 €/t
+eurusd       2026-12-24          1.07 USD pour 1 €
 
 COURS ESTIMÉS DU JOUR
 papier          indisponible              indice 2021 = 100 ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : elec_be
@@ -83,7 +83,7 @@ bois            indisponible              €/t ±% fiab=- err=-% vs inchangé -
 bambou          indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 osier           indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 bagasse         indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
-amidon          ok                  545.5 €/t ±6.3% fiab=moyenne err=2.9% vs inchangé 3.4% 
+amidon          ok                 545.47 €/t ±6.3% fiab=moyenne err=2.9% vs inchangé 3.4% 
 pet             indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 pp              indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
 ps              indisponible              €/t ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : brent
