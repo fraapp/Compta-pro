@@ -8,7 +8,7 @@
  "yf": "Dernière cotation lue : 2026-12-24",
  "ecbd": "Dernière cotation lue : 2026-12-24",
  "lr": "Source indisponible : OCC 1.05: aucune cotation",
- "sina": "Dernière cotation lue : 2026-12-24",
+ "sina": "Dernière cotation lue : 2026-12-25",
  "ec": "Source indisponible : BE: aucune donnée"
 }
 bilan {'nouveaux': 0, 'revises': 0, 'provisoires': 9}
@@ -16,11 +16,11 @@ wb_aluminium    72 pts  dernier=2026-12 2912.14 (provisoire)
 wb_zinc         72 pts  dernier=2026-12 3521.42 (provisoire)
 wb_etain        72 pts  dernier=2026-12 41252.17 (provisoire)
 wb_brent        71 pts  dernier=2026-11 95.3
-wb_gaz          72 pts  dernier=2026-12 24.25 (provisoire)
+wb_gaz          72 pts  dernier=2026-12 24.05 (provisoire)
 wb_charbon      71 pts  dernier=2026-11 146.4
 wb_mais         72 pts  dernier=2026-12 211.41 (provisoire)
 wb_sucre        72 pts  dernier=2026-12 0.380148 (provisoire)
-wb_minerai      72 pts  dernier=2026-12 89.7 (provisoire)
+wb_minerai      72 pts  dernier=2026-12 89.61 (provisoire)
 ecb_usd         72 pts  dernier=2026-12 1.077961 (provisoire)
 ecb_gbp         72 pts  dernier=2026-12 0.835866 (provisoire)
 es_papier       70 pts  dernier=2026-10 125.1
@@ -56,18 +56,18 @@ COTATIONS DU JOUR (en euros)
 lme_al       2026-12-23      2,594.12 €/t
 lme_zn       2026-12-23      3,392.02 €/t
 lme_sn       2026-12-23     38,958.61 €/t
-cn_hrc       2026-12-24        385.91 €/t HT
-minerai      2026-12-23         83.25 €/t
-ttf          2026-12-23         66.51 €/MWh
-cn_pe        2026-12-24      1,021.19 €/t HT
-cn_pp        2026-12-24      1,065.79 €/t HT
-cn_styrene   2026-12-24      1,068.39 €/t HT
-cn_pet       2026-12-24        960.12 €/t HT
-cn_pate      2026-12-24        563.43 €/t HT
-cn_offset    2026-12-24        452.18 €/t HT
-cn_verre     2026-12-24        111.87 €/t HT
-cn_soude     2026-12-24        127.23 €/t HT
-cn_amidon    2026-12-24        291.88 €/t HT
+cn_hrc       2026-12-25        386.15 €/t HT
+minerai      2026-12-24         83.04 €/t
+ttf          2026-12-24         63.84 €/MWh
+cn_pe        2026-12-25      1,017.35 €/t HT
+cn_pp        2026-12-25      1,068.27 €/t HT
+cn_styrene   2026-12-25      1,074.09 €/t HT
+cn_pet       2026-12-25        955.66 €/t HT
+cn_pate      2026-12-25        559.97 €/t HT
+cn_offset    2026-12-25        450.95 €/t HT
+cn_verre     2026-12-25        112.49 €/t HT
+cn_soude     2026-12-25        127.11 €/t HT
+cn_amidon    2026-12-25        297.33 €/t HT
 mais         2026-12-24        164.08 €/t
 sucre        2026-12-24        360.74 €/t
 eurusd       2026-12-24          1.07 USD pour 1 €
