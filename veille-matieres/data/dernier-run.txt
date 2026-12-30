@@ -6,7 +6,7 @@
  "wm": "Dernière cotation lue : 2026-12-29",
  "fred": "Source indisponible : DCOILBRENTEU: The read operation timed out",
  "yf": "Dernière cotation lue : 2026-12-30",
- "ecbd": "Dernière cotation lue : 2026-12-29",
+ "ecbd": "Dernière cotation lue : 2026-12-30",
  "lr": "Source indisponible : OCC 1.05: aucune cotation",
  "sina": "Dernière cotation lue : 2026-12-30",
  "ec": "Source indisponible : BE: aucune donnée"
@@ -18,11 +18,11 @@ wb_etain        72 pts  dernier=2026-12 41174.15 (provisoire)
 wb_brent        71 pts  dernier=2026-11 95.3
 wb_gaz          72 pts  dernier=2026-12 23.62 (provisoire)
 wb_charbon      71 pts  dernier=2026-11 146.4
-wb_mais         72 pts  dernier=2026-12 211.51 (provisoire)
-wb_sucre        72 pts  dernier=2026-12 0.378446 (provisoire)
+wb_mais         72 pts  dernier=2026-12 211.49 (provisoire)
+wb_sucre        72 pts  dernier=2026-12 0.37815 (provisoire)
 wb_minerai      72 pts  dernier=2026-12 89.43 (provisoire)
-ecb_usd         72 pts  dernier=2026-12 1.07686 (provisoire)
-ecb_gbp         72 pts  dernier=2026-12 0.835756 (provisoire)
+ecb_usd         72 pts  dernier=2026-12 1.076043 (provisoire)
+ecb_gbp         72 pts  dernier=2026-12 0.835695 (provisoire)
 es_papier       70 pts  dernier=2026-10 125.1
 es_ondule       70 pts  dernier=2026-10 121.8
 es_verre        70 pts  dernier=2026-10 125.3
@@ -56,21 +56,21 @@ COTATIONS DU JOUR (en euros)
 lme_al       2026-12-29      2,401.05 €/t
 lme_zn       2026-12-29      3,466.52 €/t
 lme_sn       2026-12-29     37,563.31 €/t
-cn_hrc       2026-12-30        382.88 €/t HT
+cn_hrc       2026-12-30        385.83 €/t HT
 minerai      2026-12-29         83.01 €/t
 ttf          2026-12-30         63.70 €/MWh
-cn_pe        2026-12-30        981.82 €/t HT
-cn_pp        2026-12-30      1,029.09 €/t HT
-cn_styrene   2026-12-30      1,066.41 €/t HT
-cn_pet       2026-12-30        952.59 €/t HT
-cn_pate      2026-12-30        549.06 €/t HT
-cn_offset    2026-12-30        460.25 €/t HT
-cn_verre     2026-12-30        115.06 €/t HT
-cn_soude     2026-12-30        128.25 €/t HT
-cn_amidon    2026-12-30        293.44 €/t HT
-mais         2026-12-30        164.22 €/t
-sucre        2026-12-30        356.48 €/t
-eurusd       2026-12-29          1.07 USD pour 1 €
+cn_pe        2026-12-30        989.40 €/t HT
+cn_pp        2026-12-30      1,037.03 €/t HT
+cn_styrene   2026-12-30      1,074.64 €/t HT
+cn_pet       2026-12-30        959.94 €/t HT
+cn_pate      2026-12-30        553.30 €/t HT
+cn_offset    2026-12-30        463.80 €/t HT
+cn_verre     2026-12-30        115.95 €/t HT
+cn_soude     2026-12-30        129.24 €/t HT
+cn_amidon    2026-12-30        295.70 €/t HT
+mais         2026-12-30        164.85 €/t
+sucre        2026-12-30        352.63 €/t
+eurusd       2026-12-30          1.06 USD pour 1 €
 
 COURS ESTIMÉS DU JOUR
 papier          indisponible              indice 2021 = 100 ±% fiab=- err=-% vs inchangé -% Indicateurs indisponibles : elec_be
